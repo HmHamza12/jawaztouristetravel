@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Destination Details | Jawaz Travel Morocco</title>
+    <meta id="metaDesc" name="description" content="Discover the best destinations in Morocco with Jawaz Travel. Detailed sights, local highlights and matching tours.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. DESIGN SYSTEM & ROOT VARIABLES
+           ========================================== */
+        :root {
+            --primary: #C1440E;       /* Deep Terracotta */
+            --primary-hover: #A33408;
+            --secondary: #D4A853;     /* Golden Sand */
+            --secondary-hover: #BF933E;
+            --dark: #1A0A00;          /* Rich Espresso */
+            --dark-light: #2A170A;    /* Lighter Espresso */
+            --light: #FDF6EC;         /* Warm Cream */
+            --light-card: #FFFFFF;    /* Pure White */
+            --accent: #2D6A4F;        /* Emerald Green */
+            --accent-hover: #1B4D3E;
+            --text-dark: #332215;     /* Dark text */
+            --text-muted: #6B5646;    /* Muted text */
+            --border-color: #EADCD0;  /* Soft border */
+            
+            --ff-heading: 'Playfair Display', Georgia, serif;
+            --ff-body: 'Poppins', Helvetica, sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.2s ease;
+            --shadow-sm: 0 4px 6px -1px rgba(26, 10, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(26, 10, 0, 0.08);
+            --shadow-lg: 0 20px 25px -5px rgba(26, 10, 0, 0.1);
+            --shadow-premium: 0 30px 60px -15px rgba(26, 10, 0, 0.15);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: var(--ff-body);
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--ff-heading);
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.85rem;
+            font-family: var(--ff-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(193, 68, 14, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-dark {
+            background-color: transparent;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--dark);
+            color: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 1.5rem 0;
+            background-color: rgba(26, 10, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(253, 246, 236, 0.1);
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 10, 0, 0.95);
+            padding: 0.85rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 1.75rem;
+            color: var(--secondary);
+        }
+
+        .logo-img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+            transition: var(--transition-smooth);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: var(--ff-heading);
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--light);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+            font-weight: 400;
+            font-size: 1.5rem;
+            margin-left: 0.25rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 55vh;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: var(--light);
+            overflow: hidden;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(26, 10, 0, 0.4), rgba(26, 10, 0, 0.85));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(212, 168, 83, 0.2);
+            border: 1px solid rgba(212, 168, 83, 0.5);
+            padding: 0.4rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 3.75rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero {
+                height: 45vh;
+                min-height: 350px;
+            }
+        }
+
+        /* DESTINATION DETAILS SECTION */
+        .info-section {
+            margin-bottom: 5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .dest-intro h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dest-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .dest-intro p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* SIDEBAR CARD */
+        .sidebar-card {
+            background-color: var(--light-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            font-size: 1.35rem;
+            color: var(--dark);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            width: 30px;
+            text-align: center;
+        }
+
+        .sidebar-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .sidebar-value {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        /* ATTRACTIONS SECTIONS */
+        .attractions-title {
+            font-size: 2.25rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        @media (max-width: 992px) {
+            .attractions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .attractions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .attraction-card {
+            background-color: var(--light-card);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(212, 168, 83, 0.4);
+        }
+
+        .attr-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .attr-content {
+            padding: 1.75rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .attr-title {
+            font-size: 1.35rem;
+            color: var(--dark);
+        }
+
+        .attr-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* PROGRAMS GRID SECTION */
+        .programs-section {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 6rem 0;
+            border-radius: 12px;
+            margin-bottom: 6rem;
+            border: 1px solid rgba(212, 168, 83, 0.15);
+        }
+
+        .programs-section h2 {
+            font-size: 2.5rem;
+            color: var(--light);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .programs-section p.sec-desc {
+            color: rgba(253, 246, 236, 0.7);
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PROGRAM CARD DETAILS */
+        .program-card {
+            background-color: var(--light-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .prog-img-wrapper {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .prog-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .program-card:hover .prog-img {
+            transform: scale(1.05);
+        }
+
+        .prog-duration {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 0.4rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .program-card.theme-b2c .prog-duration {
+            background-color: var(--accent);
+        }
+
+        .prog-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .prog-title {
+            font-size: 1.65rem;
+            color: var(--dark);
+        }
+
+        .prog-destinations {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .program-card.theme-b2c .prog-destinations {
+            color: var(--accent);
+        }
+
+        .prog-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.25rem;
+            margin-top: auto;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .price-value {
+            font-family: var(--ff-heading);
+            font-size: 1.65rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .price-value span {
+            font-size: 0.85rem;
+            font-family: var(--ff-body);
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 4rem 0 2rem 0;
+            border-top: 1px solid rgba(212, 168, 83, 0.15);
+            text-align: center;
+        }
+
+        .footer-logo {
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-desc {
+            color: rgba(253, 246, 236, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(253, 246, 236, 0.1);
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: rgba(253, 246, 236, 0.4);
+        }
+
+        /* NOT FOUND PAGE STATE */
+        .not-found {
+            text-align: center;
+            padding: 8rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .not-found i {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .not-found h2 {
+            font-size: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="img/logo..png" alt="Jawaz Travel Logo" class="logo-img">
+                <div class="logo-text">JAWAZ<span>TRAVEL</span></div>
+            </a>
+            
+            <a href="index.html#destinations" class="btn btn-outline-dark" style="color: var(--light); border-color: rgba(253, 246, 236, 0.5); padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-arrow-left"></i> Return to Destinations
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <div id="mainContainer">
+        <!-- Dynamic loading will populate here -->
+        <div style="text-align: center; padding: 10rem 0;">
+            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 3rem; color: var(--secondary);"></i>
+            <p style="margin-top: 1rem; color: var(--text-muted);">Loading destination details...</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <a href="index.html" class="logo footer-logo">
+                <img src="img/logo..png" alt="Jawaz Travel Logo" class="logo-img">
+                <div class="logo-text">JAWAZ<span>TRAVEL</span></div>
+            </a>
+            <p class="footer-desc">Professional licensed Moroccan tour operator and Destination Management Company (DMC) operating wholesale ground logistics and private bespoke tours.</p>
+            <div class="footer-bottom">
+                &copy; 2026 Jawaz Touriste & Travel. All rights reserved. Registered License N&deg; 489/T-24.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LAYER -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Database of Destinations
+            const destinationDatabase = {
+                "marrakech": {
+                    title: "Marrakech",
+                    tagline: "The Vibrant Red City",
+                    bgImage: "https://images.unsplash.com/photo-1597212618440-8062a50d88b7?auto=format&fit=crop&w=1200&q=80",
+                    description: "Marrakech, Morocco's legendary Red City, is a sensory masterpiece of sight, sound, and scent. Set against the snow-capped High Atlas Mountains, it is a combination of medieval history and modern Moroccan luxury. Marrakech boasts ancient palaces, quiet riad courtyards, and Jemaa el-Fnaa square—one of the most active public squares in the world.",
+                    region: "Tensift-El Haouz (Center-South)",
+                    bestTime: "March to May (Spring) or September to November (Autumn)",
+                    highlights: "Bahia Palace, Saadian Tombs, Jemaa el-Fnaa Square, Majorelle Gardens",
+                    localFood: "Tanjia Marrakchia (Slow-cooked clay pot beef), Mint Tea",
+                    attractions: [
+                        { title: "Bahia Palace", image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=500&q=80", desc: "A late 19th-century palace built to capture the essence of Islamic and Moroccan architectural styles, complete with peaceful mosaic courtyards." },
+                        { title: "Jemaa el-Fnaa Square", image: "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=500&q=80", desc: "The bustling cultural heart of the Medina, populated by street food stalls, snake charmers, acrobats, and traditional musicians." },
+                        { title: "Majorelle Gardens", image: "https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?auto=format&fit=crop&w=500&q=80", desc: "A beautiful cobalt blue villa and botanical garden designed by French artist Jacques Majorelle, later restored by Yves Saint Laurent." }
+                    ],
+                    matchingPrograms: ["imperial-cities-wholesale", "sahara-adventure-wholesale", "complete-morocco-wholesale", "coastal-atlantic-wholesale", "private-riad-sahara-retail", "sahara-group-retail", "bespoke-solo-retail"]
+                },
+                "fes": {
+                    title: "Fès",
+                    tagline: "The Cultural & Spiritual Heart",
+                    bgImage: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80",
+                    description: "Fès is the oldest of Morocco's four imperial cities and remains the spiritual and intellectual capital of the kingdom. Its core, Fes el-Bali, is the world's largest pedestrianized medieval city, where donkeys remain the primary method of transport. It is a preserved labyrinth of history, craft, and architectural design.",
+                    region: "Fès-Meknès (North-Center)",
+                    bestTime: "April to May (Spring) or October to November (Autumn)",
+                    highlights: "Al-Qarawiyyin Mosque, Chouara Tannery, Bab Bou Jeloud (Blue Gate)",
+                    localFood: "Pastilla (Sweet and savory layered pigeon pie), Fassi honey",
+                    attractions: [
+                        { title: "Chouara Tannery", image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=500&q=80", desc: "The famous stone vessels filled with natural dyes where leather has been treated manually using ancient techniques for a thousand years." },
+                        { title: "Al-Qarawiyyin University", image: "https://images.unsplash.com/photo-1543157148-f68f2d47a188?auto=format&fit=crop&w=500&q=80", desc: "Founded in 859 AD by Fatima al-Fihri, it is recognized by UNESCO and Guinness World Records as the oldest continuously operating university." },
+                        { title: "Bab Bou Jeloud", image: "https://images.unsplash.com/photo-1509529711801-deac231925ac?auto=format&fit=crop&w=500&q=80", desc: "The gorgeous blue-and-green mosaic gate that serves as the primary western entrance to the medieval Fes el-Bali Medina." }
+                    ],
+                    matchingPrograms: ["imperial-cities-wholesale", "complete-morocco-wholesale", "private-riad-sahara-retail", "bespoke-solo-retail"]
+                },
+                "chefchaouen": {
+                    title: "Chefchaouen",
+                    tagline: "The Blue Pearl of the Rif",
+                    bgImage: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80",
+                    description: "Tucked away in the scenic Rif Mountains, Chefchaouen (often called Chaouen) is famous around the world for its pastel blue alleys and houses. Founded in 1471 as a small fortress to fight Portuguese invasions, it grew to receive Spanish Moorish refugees, who painted the town blue to mimic the sky and remind them of spiritual matters.",
+                    region: "Tangier-Tetouan-Al Hoceima (North)",
+                    bestTime: "May to September (Warm mountain breeze)",
+                    highlights: "Blue Medina lanes, Spanish Mosque, Ras El Ma Waterfall",
+                    localFood: "Goat cheese in clay dishes, Moroccan Tagine with olives",
+                    attractions: [
+                        { title: "The Blue Medina Alleys", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=500&q=80", desc: "A gorgeous labyrinth of staircases, doorways, and houses painted in varying shades of sky and pastel blue." },
+                        { title: "The Spanish Mosque", image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=500&q=80", desc: "A lonely mosque built by Spanish forces on a hill overlooking Chefchaouen, offering the best panoramic views at sunset." },
+                        { title: "Ras El Ma Waterfall", image: "https://images.unsplash.com/photo-1517031388566-a36c84144415?auto=format&fit=crop&w=500&q=80", desc: "The fresh mountain spring waterfall where local citizens gather to wash carpets, chat, and drink fresh cold tea." }
+                    ],
+                    matchingPrograms: ["complete-morocco-wholesale", "bespoke-solo-retail"]
+                },
+                "sahara-desert": {
+                    title: "Sahara Desert",
+                    tagline: "The Golden Ocean of Sand",
+                    bgImage: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1200&q=80",
+                    description: "The Sahara Desert in Morocco is a land of silence, starlight, and sweeping orange dunes. The most impressive sections are Erg Chebbi near Merzouga and Erg Chigaga near M'hamid. Visiting the Sahara offers a deep journey into Berber nomadic heritage, camel caravans, and modern luxury desert glamping.",
+                    region: "Drâa-Tafilalet (South-East)",
+                    bestTime: "October to April (Mild winter days, cool starry nights)",
+                    highlights: "Erg Chebbi Dunes, Camel caravans, Stargazing, Nomadic camps",
+                    localFood: "Madfouna (Berber stuffed pizza baked in sand ovens), Harira soup",
+                    attractions: [
+                        { title: "Erg Chebbi Dunes", image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=500&q=80", desc: "Immense wind-shaped dunes of gold and orange sand that reach up to 150 meters in height near Merzouga." },
+                        { title: "Nomadic Camel Caravans", image: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?auto=format&fit=crop&w=500&q=80", desc: "A traditional method of desert travel, riding camels at a slow pace across the dunes during sunrise or sunset." },
+                        { title: "Luxury Starlit Camps", image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=500&q=80", desc: "High-end glamping tents with private en-suite bathrooms, traditional carpets, gourmet food, and evening campfire music." }
+                    ],
+                    matchingPrograms: ["sahara-adventure-wholesale", "complete-morocco-wholesale", "private-riad-sahara-retail", "sahara-group-retail", "bespoke-solo-retail"]
+                },
+                "essaouira": {
+                    title: "Essaouira",
+                    tagline: "The Atlantic Fort of Wind and Art",
+                    bgImage: "https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=1200&q=80",
+                    description: "Essaouira (historically known as Mogador) is a charming coastal fortified city on the Atlantic Ocean. Famous for its heavy sea breeze (the Alizé), it is a sanctuary for windsurfers, musicians, and artists. Its whitewashed medina with blue doors is protected by 18th-century stone ramparts overlooking the crashing waves.",
+                    region: "Marrakech-Safi Coast",
+                    bestTime: "June to September (Cool ocean breeze escaping inland heat)",
+                    highlights: "Sqala du Port, Fish harbor, Gnaoua World Music Festival",
+                    localFood: "Grilled fresh ocean fish (sardines, sea bass), Argan Oil desserts",
+                    attractions: [
+                        { title: "Sqala du Port", image: "https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=500&q=80", desc: "The stone fortress wall ramparts lined with old bronze canons, offering views over the port and Purpuraires Islands." },
+                        { title: "The Fishing Harbor", image: "https://images.unsplash.com/photo-1517031388566-a36c84144415?auto=format&fit=crop&w=500&q=80", desc: "A busy harbor filled with blue wooden fishing boats, where fishermen sell fresh crabs, oysters, and sea bass daily." },
+                        { title: "The Art & Thuya wood Souks", image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80", desc: "Charming souks specializing in local wood carvings (Thuya), silver jewelry, and beautiful abstract paintings." }
+                    ],
+                    matchingPrograms: ["complete-morocco-wholesale", "coastal-atlantic-wholesale", "bespoke-solo-retail"]
+                },
+                "casablanca": {
+                    title: "Casablanca",
+                    tagline: "The Modern Economic Capital",
+                    bgImage: "https://images.unsplash.com/photo-1559589689-577aabd1db4f?auto=format&fit=crop&w=1200&q=80",
+                    description: "Casablanca (or Dar el-Beida) is the economic capital and largest city in Morocco. An active metropolitan hub, it blends modern high-rises and Art Deco architecture built during the French protectorate with the beautiful Koutoubia-inspired architecture of the grand Hassan II Mosque.",
+                    region: "Casablanca-Settat",
+                    bestTime: "May to October (Perfect coastal weather)",
+                    highlights: "Hassan II Mosque, La Corniche, Rick's Café",
+                    localFood: "Seafood tagine, traditional couscous",
+                    attractions: [
+                        { title: "Hassan II Mosque", image: "https://images.unsplash.com/photo-1559589689-577aabd1db4f?auto=format&fit=crop&w=500&q=80", desc: "A colossal mosque boasting a 210m minaret, built over the Atlantic with heated floors and a retractable roof." },
+                        { title: "La Corniche", image: "https://images.unsplash.com/photo-1509529711801-deac231925ac?auto=format&fit=crop&w=500&q=80", desc: "A beautiful oceanfront boulevard lined with upscale restaurants, beach clubs, and hotels." },
+                        { title: "Rick's Café", image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=500&q=80", desc: "A beautiful recreation of the fictional piano bar from Humphrey Bogart's classic film Casablanca." }
+                    ],
+                    matchingPrograms: ["imperial-cities-wholesale", "complete-morocco-wholesale", "coastal-atlantic-wholesale"]
+                },
+                "ait-benhaddou": {
+                    title: "Aït Benhaddou",
+                    tagline: "The UNESCO Clay Kasbah",
+                    bgImage: "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1200&q=80",
+                    description: "Aït Benhaddou is a historic ksar (fortified clay village) situated along the former caravan route between the Sahara Desert and Marrakech. It is a stunning example of southern Moroccan earthen clay architecture, which has served as a filming location for classic movies like Lawrence of Arabia, Gladiator, and Kingdom of Heaven.",
+                    region: "Drâa-Tafilalet (South)",
+                    bestTime: "September to May (Avoids intense summer heat)",
+                    highlights: "Fortified clay granary, River walk, Film sets",
+                    localFood: "Saffron tagines, homemade flatbread",
+                    attractions: [
+                        { title: "Earthen Clay Fortifications", image: "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=500&q=80", desc: "A complex of houses and towers constructed entirely from local red mud, clay, and straw, packed together." },
+                        { title: "The Royal Granary (Agadir)", image: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=500&q=80", desc: "The fortified structure at the very top of the hill, historically used to store grains and valuables during attacks." },
+                        { title: "The Ounila River Crossing", image: "https://images.unsplash.com/photo-1543157148-f68f2d47a188?auto=format&fit=crop&w=500&q=80", desc: "Walk across stepping stones or modern bridges over the shallow Ounila River to access the historic site." }
+                    ],
+                    matchingPrograms: ["sahara-adventure-wholesale", "complete-morocco-wholesale", "sahara-group-retail", "bespoke-solo-retail"]
+                },
+                "merzouga": {
+                    title: "Merzouga",
+                    tagline: "The Gateway to Erg Chebbi",
+                    bgImage: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=1200&q=80",
+                    description: "Merzouga is a small desert village in southeastern Morocco near the Algerian border. It is famous as the primary gateway to the massive Erg Chebbi sand dunes, serving as the starting point for camel safaris, 4x4 dune tours, and nomadic desert expeditions.",
+                    region: "Drâa-Tafilalet (Desert Zone)",
+                    bestTime: "October to April",
+                    highlights: "Gateway to the high dunes, Khamlia Gnawa Village, Dayet Srij salt lake",
+                    localFood: "Nomadic mint tea, roasted goat",
+                    attractions: [
+                        { title: "Khamlia Village", image: "https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=500&q=80", desc: "A small desert village home to the Gnawa people, descendants of former slaves who perform beautiful spiritual music." },
+                        { title: "Dayet Srij Lake", image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=500&q=80", desc: "A seasonal salt lake near the dunes that fills with water in winter, attracting flocks of pink flamingos." },
+                        { title: "Dune Buggy & Quad Safaris", image: "https://images.unsplash.com/photo-1509529711801-deac231925ac?auto=format&fit=crop&w=500&q=80", desc: "Take high-adrenaline guided quad bike or dune buggy rides across the steep crests of Erg Chebbi." }
+                    ],
+                    matchingPrograms: ["sahara-adventure-wholesale", "complete-morocco-wholesale", "private-riad-sahara-retail", "sahara-group-retail", "bespoke-solo-retail"]
+                },
+                "ouarzazate": {
+                    title: "Ouarzazate",
+                    tagline: "The Hollywood of Morocco",
+                    bgImage: "https://images.unsplash.com/photo-1543157148-f68f2d47a188?auto=format&fit=crop&w=1200&q=80",
+                    description: "Ouarzazate is situated in the high desert plateau south of the High Atlas Mountains. Known as the gateway to the Sahara, it is celebrated as the cinematic center of Morocco, hosting some of the world's largest film studios where major Hollywood historical films are shot.",
+                    region: "Drâa-Tafilalet",
+                    bestTime: "October to May",
+                    highlights: "Atlas Film Studios, Taourirt Kasbah, Fint Oasis",
+                    localFood: "Almond tagine, local dates",
+                    attractions: [
+                        { title: "Atlas Film Studios", image: "https://images.unsplash.com/photo-1543157148-f68f2d47a188?auto=format&fit=crop&w=500&q=80", desc: "Walk through abandoned movie sets including Egyptian temples, Roman palaces, and medieval walls." },
+                        { title: "Taourirt Kasbah", image: "https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=500&q=80", desc: "A historic 19th-century fortress palace constructed of earth and straw, featuring decorated chambers." },
+                        { title: "Fint Oasis", image: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=500&q=80", desc: "A beautiful green valley oasis with palm trees tucked into dramatic black volcanic rock cliffs." }
+                    ],
+                    matchingPrograms: ["sahara-adventure-wholesale", "complete-morocco-wholesale", "sahara-group-retail"]
+                }
+            };
+
+            // Program Database (minimal lookup for card generation)
+            const programLookup = {
+                "imperial-cities-wholesale": {
+                    title: "Imperial Cities Tour (Wholesale)",
+                    theme: "b2b",
+                    duration: "7 Days / 6 Nights",
+                    routing: "Marrakech • Fès • Rabat • Meknès • Casablanca",
+                    price: "$790",
+                    priceSuffix: "/ person",
+                    image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=600&q=80"
+                },
+                "sahara-adventure-wholesale": {
+                    title: "Sahara & Desert Adventure (Wholesale)",
+                    theme: "b2b",
+                    duration: "5 Days / 4 Nights",
+                    routing: "High Atlas • Aït Benhaddou • Dades • Merzouga",
+                    price: "$590",
+                    priceSuffix: "/ person",
+                    image: "https://images.unsplash.com/photo-1509529711801-deac231925ac?auto=format&fit=crop&w=600&q=80"
+                },
+                "complete-morocco-wholesale": {
+                    title: "Complete Morocco Grand Tour",
+                    theme: "b2b",
+                    duration: "14 Days / 13 Nights",
+                    routing: "All major regions: North, South & Atlantic",
+                    price: "$1,490",
+                    priceSuffix: "/ person",
+                    image: "https://images.unsplash.com/photo-1533655147389-4061ee7f9cf0?auto=format&fit=crop&w=600&q=80"
+                },
+                "coastal-atlantic-wholesale": {
+                    title: "Coastal & Atlantic Escape",
+                    theme: "b2b",
+                    duration: "6 Days / 5 Nights",
+                    routing: "Casablanca • El Jadida • Essaouira • Marrakech",
+                    price: "$650",
+                    priceSuffix: "/ person",
+                    image: "https://images.unsplash.com/photo-1517031388566-a36c84144415?auto=format&fit=crop&w=600&q=80"
+                },
+                "private-riad-sahara-retail": {
+                    title: "Premium Private Riad & Sahara Experience",
+                    theme: "b2c",
+                    duration: "8 Days / 7 Nights",
+                    routing: "Marrakech • High Atlas • Merzouga Dunes • Fès Medinas",
+                    price: "$1,290",
+                    priceSuffix: "/ person",
+                    image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80"
+                },
+                "sahara-group-retail": {
+                    title: "Sahara Desert Join-a-Group Tour",
+                    theme: "b2c",
+                    duration: "4 Days / 3 Nights",
+                    routing: "Marrakech • Aït Benhaddou • Merzouga Dunes • Ouarzazate",
+                    price: "$390",
+                    priceSuffix: "/ person",
+                    image: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?auto=format&fit=crop&w=600&q=80"
+                },
+                "bespoke-solo-retail": {
+                    title: "Bespoke Morocco Solo Odyssey",
+                    theme: "b2c",
+                    duration: "10 Days / 9 Nights",
+                    routing: "Tangier • Chefchaouen • Fès • Sahara Dunes • Essaouira",
+                    price: "$1,750",
+                    priceSuffix: "/ person",
+                    image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=600&q=80"
+                }
+            };
+
+            // Get Query Parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const destId = urlParams.get('id');
+
+            // DOM Elements
+            const mainContainer = document.getElementById('mainContainer');
+            const pageTitle = document.getElementById('pageTitle');
+            const metaDesc = document.getElementById('metaDesc');
+
+            // Render content
+            if (destId && destinationDatabase[destId]) {
+                const dest = destinationDatabase[destId];
+                
+                // Update Meta/Title
+                pageTitle.textContent = `${dest.title} | Discover Morocco`;
+                metaDesc.setAttribute('content', `Learn about visiting ${dest.title}. Discover top sights, attractions, local guides, and matching travel packages.`);
+
+                // Generate Attractions HTML
+                let attractionsHTML = "";
+                dest.attractions.forEach(attr => {
+                    attractionsHTML += `
+                        <div class="attraction-card">
+                            <img src="${attr.image}" alt="${attr.title}" class="attr-img">
+                            <div class="attr-content">
+                                <h3 class="attr-title">${attr.title}</h3>
+                                <p class="attr-desc">${attr.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // Generate Matching Travel Programs HTML
+                let programsHTML = "";
+                dest.matchingPrograms.forEach(progId => {
+                    if (programLookup[progId]) {
+                        const prog = programLookup[progId];
+                        const themeLabel = prog.theme === "b2b" ? "B2B Wholesale" : "B2C Retail Tour";
+                        programsHTML += `
+                            <div class="program-card theme-${prog.theme}">
+                                <div class="prog-img-wrapper">
+                                    <span class="prog-duration">${prog.duration}</span>
+                                    <img src="${prog.image}" alt="${prog.title}" class="prog-img">
+                                </div>
+                                <div class="prog-content">
+                                    <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--theme-color); font-weight: 700; letter-spacing: 1px;">${themeLabel}</span>
+                                    <h3 class="prog-title">${prog.title}</h3>
+                                    <div class="prog-destinations">
+                                        <i class="fa-solid fa-map-pin"></i>
+                                        <span>${prog.routing}</span>
+                                    </div>
+                                    <div class="prog-footer">
+                                        <div>
+                                            <span class="price-label">Starting rate</span>
+                                            <div class="price-value">${prog.price}<span>${prog.priceSuffix}</span></div>
+                                        </div>
+                                        <a href="program-detail.html?id=${progId}" class="btn btn-outline-dark" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+                                            <i class="fa-solid fa-arrow-right"></i> View Itinerary
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                // Assemble Destination Details HTML
+                mainContainer.innerHTML = `
+                    <!-- Hero Section -->
+                    <section class="hero">
+                        <div class="hero-bg" style="background-image: url('${dest.bgImage}')"></div>
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="hero-badge"><i class="fa-solid fa-location-dot"></i> Morocco Destination Spotlight</span>
+                            <h1>${dest.title}</h1>
+                            <p style="font-size: 1.25rem; font-style: italic; color: rgba(253, 246, 236, 0.95);">${dest.tagline}</p>
+                        </div>
+                    </section>
+
+                    <!-- Information Columns -->
+                    <div class="container">
+                        <section class="info-section">
+                            <div class="info-grid">
+                                <!-- Left: Description -->
+                                <div class="dest-intro">
+                                    <h2>About ${dest.title}</h2>
+                                    <p>${dest.description}</p>
+                                </div>
+
+                                <!-- Right: Quick Stats Sidebar -->
+                                <aside class="sidebar-card">
+                                    <h3>Quick Facts</h3>
+                                    <div class="sidebar-item">
+                                        <i class="fa-solid fa-map"></i>
+                                        <div>
+                                            <span class="sidebar-label">Administrative Region</span>
+                                            <span class="sidebar-value">${dest.region}</span>
+                                        </div>
+                                    </div>
+                                    <div class="sidebar-item">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                        <div>
+                                            <span class="sidebar-label">Best Time To Visit</span>
+                                            <span class="sidebar-value">${dest.bestTime}</span>
+                                        </div>
+                                    </div>
+                                    <div class="sidebar-item">
+                                        <i class="fa-solid fa-star"></i>
+                                        <div>
+                                            <span class="sidebar-label">Key Highlights</span>
+                                            <span class="sidebar-value">${dest.highlights}</span>
+                                        </div>
+                                    </div>
+                                    <div class="sidebar-item">
+                                        <i class="fa-solid fa-utensils"></i>
+                                        <div>
+                                            <span class="sidebar-label">Local Food Specialty</span>
+                                            <span class="sidebar-value">${dest.localFood}</span>
+                                        </div>
+                                    </div>
+                                </aside>
+                            </div>
+                        </section>
+
+                        <!-- Attractions Grid -->
+                        <section>
+                            <h2 class="attractions-title">Top Attractions in ${dest.title}</h2>
+                            <div class="attractions-grid">
+                                ${attractionsHTML}
+                            </div>
+                        </section>
+
+                        <!-- Matching Travel Programs -->
+                        <section class="programs-section">
+                            <h2>Programs Including ${dest.title}</h2>
+                            <p class="sec-desc">Wander through this destination with one of our whitelabel B2B ground itineraries or direct luxury retail tours. Click any program to inspect day-by-day details.</p>
+                            <div class="container">
+                                <div class="programs-grid">
+                                    ${programsHTML}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                `;
+
+            } else {
+                // Not found screen
+                mainContainer.innerHTML = `
+                    <div class="container not-found">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h2>Destination Not Found</h2>
+                        <p style="color: var(--text-muted); max-width: 500px;">The destination you are trying to view is not currently registered in our database. Please return to the homepage to explore our active Morocco destinations.</p>
+                        <a href="index.html" class="btn btn-outline-dark"><i class="fa-solid fa-house"></i> Return to Homepage</a>
+                    </div>
+                `;
+            }
+
+            // Sticky Header scroll logic
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

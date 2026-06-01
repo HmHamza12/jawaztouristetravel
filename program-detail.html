@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Program Details | Jawaz Travel Morocco</title>
+    <meta id="metaDesc" name="description" content="Detailed travel itinerary and logistics for Morocco tours with Jawaz Travel.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. DESIGN SYSTEM & ROOT VARIABLES
+           ========================================== */
+        :root {
+            --primary: #C1440E;       /* Deep Terracotta - B2B Theme */
+            --primary-hover: #A33408;
+            --secondary: #D4A853;     /* Golden Sand */
+            --secondary-hover: #BF933E;
+            --dark: #1A0A00;          /* Rich Espresso */
+            --dark-light: #2A170A;    /* Lighter Espresso */
+            --light: #FDF6EC;         /* Warm Cream */
+            --light-card: #FFFFFF;    /* Pure White for card base */
+            --accent: #2D6A4F;        /* Emerald Green - B2C Theme */
+            --accent-hover: #1B4D3E;
+            --text-dark: #332215;     /* Dark text */
+            --text-muted: #6B5646;    /* Muted text */
+            --border-color: #EADCD0;  /* Soft border */
+            
+            --ff-heading: 'Playfair Display', Georgia, serif;
+            --ff-body: 'Poppins', Helvetica, sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.2s ease;
+            --shadow-sm: 0 4px 6px -1px rgba(26, 10, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(26, 10, 0, 0.08), 0 4px 6px -2px rgba(26, 10, 0, 0.03);
+            --shadow-lg: 0 20px 25px -5px rgba(26, 10, 0, 0.1), 0 10px 10px -5px rgba(26, 10, 0, 0.04);
+            --shadow-premium: 0 30px 60px -15px rgba(26, 10, 0, 0.15);
+        }
+
+        /* Set theme class colors dynamically */
+        body.theme-b2b {
+            --theme-color: var(--primary);
+            --theme-hover: var(--primary-hover);
+        }
+        body.theme-b2c {
+            --theme-color: var(--accent);
+            --theme-hover: var(--accent-hover);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: var(--ff-body);
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--ff-heading);
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.95rem 2.25rem;
+            font-family: var(--ff-body);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            gap: 0.5rem;
+        }
+
+        .btn-theme {
+            background-color: var(--theme-color);
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(26, 10, 0, 0.1);
+        }
+
+        .btn-theme:hover {
+            background-color: var(--theme-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 10, 0, 0.2);
+        }
+
+        .btn-outline-dark {
+            background-color: transparent;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--dark);
+            color: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 1.5rem 0;
+            background-color: rgba(26, 10, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(253, 246, 236, 0.1);
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 10, 0, 0.95);
+            padding: 0.85rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 1.75rem;
+            color: var(--secondary);
+        }
+
+        .logo-img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+            transition: var(--transition-smooth);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: var(--ff-heading);
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--light);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+            font-weight: 400;
+            font-size: 1.5rem;
+            margin-left: 0.25rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 60vh;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: var(--light);
+            overflow: hidden;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(26, 10, 0, 0.5), rgba(26, 10, 0, 0.85));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(212, 168, 83, 0.2);
+            border: 1px solid rgba(212, 168, 83, 0.5);
+            padding: 0.4rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            margin-bottom: 1.25rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            .hero {
+                height: 50vh;
+                min-height: 400px;
+            }
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 1rem;
+            color: rgba(253, 246, 236, 0.85);
+            flex-wrap: wrap;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-meta-item i {
+            color: var(--secondary);
+        }
+
+        /* MAIN CONTENT GRID */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3.5rem;
+            margin-bottom: 6rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        /* ITINERARY TIMELINE */
+        .itinerary-title {
+            font-size: 2.25rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .itinerary-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 8px;
+            width: 2px;
+            height: calc(100% - 30px);
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-badge {
+            position: absolute;
+            left: -2.5rem;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: var(--light-card);
+            border: 3px solid var(--theme-color);
+            z-index: 2;
+            transition: var(--transition-fast);
+        }
+
+        .timeline-item:hover .timeline-badge {
+            transform: scale(1.3);
+            background-color: var(--theme-color);
+        }
+
+        .timeline-content {
+            background-color: var(--light-card);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-content:hover {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(212, 168, 83, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .timeline-day {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--theme-color);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* SIDEBAR CARD */
+        .sidebar-card {
+            background-color: var(--light-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            padding: 2.5rem;
+            position: sticky;
+            top: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--theme-color);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .price-box {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .price-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .price-amount {
+            font-family: var(--ff-heading);
+            font-size: 2.5rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-family: var(--ff-body);
+        }
+
+        .spec-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .spec-item i {
+            font-size: 1.25rem;
+            color: var(--theme-color);
+            width: 25px;
+            text-align: center;
+        }
+
+        .spec-item div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spec-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* INCLUSIONS & EXCLUSIONS */
+        .inc-exc-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background-color: var(--light-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            margin-bottom: 6rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 768px) {
+            .inc-exc-section {
+                grid-template-columns: 1fr;
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .inc-exc-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .inc-exc-col.inclusions h3 {
+            color: var(--accent);
+        }
+
+        .inc-exc-col.exclusions h3 {
+            color: #D9383A;
+        }
+
+        .inc-exc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .inc-exc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .inc-exc-item i {
+            margin-top: 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .inclusions .inc-exc-item i {
+            color: var(--accent);
+        }
+
+        .exclusions .inc-exc-item i {
+            color: #D9383A;
+        }
+
+        /* INQUIRY FORM SECTION */
+        .form-section {
+            background-color: var(--dark-light);
+            color: var(--light);
+            padding: 6.5rem 0;
+            border-radius: 12px;
+            margin-bottom: 6rem;
+            border: 1px solid rgba(212, 168, 83, 0.15);
+        }
+
+        .form-section h2 {
+            color: var(--light);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .form-section p {
+            color: rgba(253, 246, 236, 0.75);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .form-card {
+            background-color: var(--light-card);
+            border-radius: 8px;
+            padding: 3.5rem;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--theme-color);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.col-span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 640px) {
+            .form-group.col-span-2 {
+                grid-column: span 1;
+            }
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-label span {
+            color: var(--theme-color);
+            margin-left: 0.15rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: #FAF4EE;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.9rem 1.25rem;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            border-color: var(--theme-color);
+            background-color: var(--light-card);
+            box-shadow: 0 0 0 3px rgba(26, 10, 0, 0.05);
+        }
+
+        .form-submit-wrapper {
+            margin-top: 2.25rem;
+            text-align: center;
+        }
+
+        .form-submit-wrapper .btn {
+            width: 100%;
+            max-width: 320px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 4rem 0 2rem 0;
+            border-top: 1px solid rgba(212, 168, 83, 0.15);
+            text-align: center;
+        }
+
+        .footer-logo {
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-desc {
+            color: rgba(253, 246, 236, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(253, 246, 236, 0.1);
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: rgba(253, 246, 236, 0.4);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 10, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-modal {
+            background-color: var(--light-card);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 540px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-premium);
+            border: 2px solid var(--secondary);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .modal-overlay.active .success-modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .success-icon-wrapper {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: rgba(45, 106, 79, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem auto;
+            border: 2px solid var(--accent);
+        }
+
+        body.theme-b2b .success-icon-wrapper {
+            background-color: rgba(193, 68, 14, 0.08);
+            border-color: var(--primary);
+        }
+
+        .success-icon-wrapper i {
+            font-size: 3rem;
+            color: var(--accent);
+        }
+
+        body.theme-b2b .success-icon-wrapper i {
+            color: var(--primary);
+        }
+
+        .success-modal h3 {
+            font-size: 2.25rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .success-modal p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2.25rem;
+            line-height: 1.6;
+        }
+
+        /* NOT FOUND PAGE STATE */
+        .not-found {
+            text-align: center;
+            padding: 8rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .not-found i {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .not-found h2 {
+            font-size: 2.5rem;
+        }
+    </style>
+</head>
+<body class="theme-b2b">
+
+    <!-- NAVBAR -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="img/logo..png" alt="Jawaz Travel Logo" class="logo-img">
+                <div class="logo-text">JAWAZ<span>TRAVEL</span></div>
+            </a>
+            
+            <a href="index.html#programs" class="btn btn-outline-dark" style="color: var(--light); border-color: rgba(253, 246, 236, 0.5); padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-arrow-left"></i> Return to Programs
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <div id="mainContainer">
+        <!-- Dynamic loading of program details will populate here -->
+        <div style="text-align: center; padding: 10rem 0;">
+            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 3rem; color: var(--secondary);"></i>
+            <p style="margin-top: 1rem; color: var(--text-muted);">Loading program itinerary details...</p>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="successModalOverlay">
+        <div class="success-modal">
+            <div class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></div>
+            <div class="success-icon-wrapper">
+                <i class="fa-solid fa-circle-check" id="modalIcon"></i>
+            </div>
+            <h3 id="modalTitle">Request Sent!</h3>
+            <p id="modalBody">Your travel inquiry was received successfully! Our local destination planners are already mapping out your custom itinerary. We'll be in touch within 24 hours.</p>
+            <button class="btn btn-theme" id="modalOkBtn">Return to Home</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <a href="index.html" class="logo footer-logo">
+                <img src="img/logo..png" alt="Jawaz Travel Logo" class="logo-img">
+                <div class="logo-text">JAWAZ<span>TRAVEL</span></div>
+            </a>
+            <p class="footer-desc">Professional licensed Moroccan tour operator and Destination Management Company (DMC) operating wholesale ground logistics and private bespoke tours.</p>
+            <div class="footer-bottom">
+                &copy; 2026 Jawaz Touriste & Travel. All rights reserved. Registered License N&deg; 489/T-24.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT LAYER -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Database of Program Data
+            const programDatabase = {
+                "imperial-cities-wholesale": {
+                    title: "Imperial Cities Tour (Wholesale)",
+                    theme: "b2b",
+                    badge: "B2B Ground Operation Wholesaler Space",
+                    duration: "7 Days / 6 Nights",
+                    routing: "Marrakech • Fès • Rabat • Meknès • Casablanca",
+                    price: "$790",
+                    priceSuffix: "/ person (Net Wholesaler)",
+                    bgImage: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
+                    difficulty: "Easy",
+                    groupSize: "Min 4 / Max 24",
+                    accom: "Boutique Riads & 4-Star Hotels",
+                    transport: "VIP Private Minivan / Coach",
+                    inclusions: [
+                        "6 Nights boutique Riad & premium hotel stays",
+                        "Daily breakfast and welcome/farewell traditional dinners",
+                        "Certified local English/French/Spanish guides in Fes, Rabat, and Marrakech",
+                        "All monument entrance fees (Bahia Palace, Volubilis, etc.)",
+                        "Modern air-conditioned luxury transport with professional driver",
+                        "24/7 Ground coordinator support line for agents"
+                    ],
+                    exclusions: [
+                        "International flights",
+                        "Travel insurance",
+                        "Lunches and dinners not listed in inclusions",
+                        "Tips and gratuities for guides and drivers",
+                        "Personal expenses"
+                    ],
+                    itinerary: [
+                        { day: "Day 1", title: "Arrival in Marrakech", desc: "Arrival at Marrakech Menara Airport (RAK). Meet & greet by our VIP ground team. Private luxury transfer to your boutique Riad in the historic Medina. Meet your coordinator for a detailed trip briefing. Welcome dinner in a premium traditional riad restaurant." },
+                        { day: "Day 2", title: "Marrakech Guided Exploration", desc: "A full day exploring Marrakech with a certified national guide. Visit the iconic Bahia Palace, Saadian Tombs, and the Koutoubia Mosque landmark. In the afternoon, explore the maze of colorful souks and artisans' quarters before ending the tour at the famous Jemaa el-Fnaa square, animated by storytellers, musicians, and performers." },
+                        { day: "Day 3", title: "Marrakech to Casablanca & Rabat", desc: "Morning drive to Casablanca, the economic capital. Take a comprehensive guided tour of the monumental Hassan II Mosque, built directly over the Atlantic waves. After lunch by the Corniche, continue to the political capital, Rabat. Visit the mausoleum of Mohammed V and Hassan Tower before resting at your hotel." },
+                        { day: "Day 4", title: "Rabat to Meknès, Volubilis & Fès", desc: "Explore the picturesque Kasbah of the Udayas in Rabat before departing for the imperial city of Meknes. View the monumental Bab el-Mansour gate and the royal granaries. Continue to the UNESCO site of Volubilis to tour the ancient Roman ruins and beautiful mosaics, then drive to Fes for the evening." },
+                        { day: "Day 5", title: "Fès Medina Cultural Odyssey", desc: "Step back in time as you enter the world's largest pedestrianized medieval city, Fes el-Bali. Wander through ancient gates, historic madrasas (Bou Inania), and the 9th-century Al-Qarawiyyin University. Experience the vibrant colours and scents of the world-famous Chouara Tannery." },
+                        { day: "Day 6", title: "Fès back to Marrakech", desc: "Depart Fes and drive scenic routes past the Middle Atlas mountains, scenic forests, and Berber towns. Stop for lunch next to the waterfalls of Beni Mellal before completing the loop back to Marrakech. Enjoy a farewell Moroccan banquet at night." },
+                        { day: "Day 7", title: "Marrakech Departure", desc: "Enjoy your morning at leisure for last-minute shopping in the souks. Private VIP transfer to Marrakech Menara Airport for departure flights. End of wholesale operations." }
+                    ]
+                },
+                "sahara-adventure-wholesale": {
+                    title: "Sahara & Desert Adventure (Wholesale)",
+                    theme: "b2b",
+                    badge: "B2B Net Group Rate Operator Spec",
+                    duration: "5 Days / 4 Nights",
+                    routing: "High Atlas • Aït Benhaddou • Dades Gorges • Merzouga",
+                    price: "$590",
+                    priceSuffix: "/ person (Net Wholesaler)",
+                    bgImage: "https://images.unsplash.com/photo-1509529711801-deac231925ac?auto=format&fit=crop&w=1200&q=80",
+                    difficulty: "Moderate",
+                    groupSize: "Min 2 / Max 16",
+                    accom: "Desert Camp & Kasbah Hotels",
+                    transport: "Luxury 4x4 Land Cruiser or Mercedes Sprinter",
+                    inclusions: [
+                        "4 Nights accommodation (including luxury desert camp)",
+                        "All breakfasts and dinners included daily",
+                        "Sunset camel trek in Erg Chebbi dunes",
+                        "4x4 off-road desert safari exploration",
+                        "Certified local desert guides and drum musicians",
+                        "VIP luggage handling and transfer logistics"
+                    ],
+                    exclusions: [
+                        "International flights",
+                        "Travel insurance",
+                        "Lunches, beverages, and personal snacks",
+                        "Tips and gratuities for guides and drivers",
+                        "Quad/Buggy rentals in the dunes"
+                    ],
+                    itinerary: [
+                        { day: "Day 1", title: "Marrakech to Dades Valley", desc: "Depart Marrakech and wind through the High Atlas mountains via the Tizi n'Tichka pass (2,260m). Tour the famous UNESCO world heritage site of Ait Benhaddou, a clay fortress seen in Gladiator and Game of Thrones. Drive through Ouarzazate and spend the night in the beautiful Dades Gorges canyon." },
+                        { day: "Day 2", title: "Dades Gorges to Merzouga Dunes", desc: "Wander around the impressive Todra Gorges cliff walls. Travel through Erfoud (the dates and fossil capital) to reach the Merzouga gateway. Leave heavy luggage behind, mount camels, and trek into the Erg Chebbi dunes for a golden sunset. Spend the night at a premium luxury desert camp under the stars." },
+                        { day: "Day 3", title: "Sahara 4x4 Off-Road Safari", desc: "Wake up early for a spectacular sunrise over the high dunes. Take a 4x4 desert safari around Erg Chebbi. Meet nomadic families living in traditional tents, explore ancient lead mines, and enjoy traditional Gnawa music performances in Khamlia village. Overnight in a Kasbah-style desert hotel." },
+                        { day: "Day 4", title: "Merzouga to Ouarzazate", desc: "Travel back via Rissani, the cradle of the Alaouite dynasty. Drive along the scenic Draa Valley palm groves and volcanic landscapes. Arrive in Ouarzazate in the afternoon to visit the historic Taourirt Kasbah and Atlas Film Studios." },
+                        { day: "Day 5", title: "Ouarzazate back to Marrakech", desc: "Take a scenic mountain drive back to Marrakech, visiting the secluded Telouet Kasbah on the way. Arrive in Marrakech by late afternoon for departure transfers or hotel drop-offs." }
+                    ]
+                },
+                "complete-morocco-wholesale": {
+                    title: "Complete Morocco Grand Tour",
+                    theme: "b2b",
+                    badge: "B2B Wholesale Complete Catalog Spec",
+                    duration: "14 Days / 13 Nights",
+                    routing: "All major regions: North, South & Atlantic",
+                    price: "$1,490",
+                    priceSuffix: "/ person (Net Wholesaler)",
+                    bgImage: "https://images.unsplash.com/photo-1533655147389-4061ee7f9cf0?auto=format&fit=crop&w=1200&q=80",
+                    difficulty: "Moderate",
+                    groupSize: "Min 6 / Max 30",
+                    accom: "4-Star Hotels & Authentic Riads",
+                    transport: "Premium air-conditioned tour coach",
+                    inclusions: [
+                        "13 Nights in selected 4-star hotels & boutique riads",
+                        "Daily breakfast, 1 lunch, and 8 traditional dinners",
+                        "National certified tour guide accompanying the group",
+                        "Local guides in Tangier, Chefchaouen, Fes, and Marrakech",
+                        "Volubilis Roman ruins, Hassan II Mosque, and musem entrance tickets",
+                        "Desert camel trek and premium desert camp overnight"
+                    ],
+                    exclusions: [
+                        "International flights",
+                        "Lunches, extra drinks and alcoholic beverages",
+                        "Tips for national guide, local guides and drivers",
+                        "Optional activities"
+                    ],
+                    itinerary: [
+                        { day: "Day 1", title: "Arrival in Casablanca", desc: "Arrive at Casablanca Airport. Meet your VIP coordinator and guide. Transfer to your seaside hotel. Welcome dinner." },
+                        { day: "Day 2", title: "Casablanca to Rabat & Tangier", desc: "Visit the massive Hassan II Mosque. Travel to Rabat to see the Royal Palace and Kasbah of the Udayas, then continue north to Tangier." },
+                        { day: "Day 3", title: "Tangier to Chefchaouen", desc: "Explore Tangier, visiting Cape Spartel and Hercules Caves. Drive to the Rif mountains to reach the magical blue-painted town of Chefchaouen." },
+                        { day: "Day 4", title: "Chefchaouen Blue Exploration", desc: "Enjoy a free day walking the gorgeous blue pastel alleys of Chefchaouen, taking photos and shopping for local arts and crafts." },
+                        { day: "Day 5", title: "Chefchaouen to Fès", desc: "Drive south, stopping in Meknes (Bab el-Mansour gate) and the ancient Roman city of Volubilis. Overnight in Fes Riad." },
+                        { day: "Day 6", title: "Fès Historic Medina Tour", desc: "Full day tour of the Fes Medina with a local guide. See Al-Qarawiyyin, tanneries, historic gates, and potteries." },
+                        { day: "Day 7", title: "Fès to Midelt & Erfoud", desc: "Travel through Ifrane (the Swiss-style town) and the cedar forests of Azrou to meet wild macaques. Drive over the Atlas to Midelt for the night." },
+                        { day: "Day 8", title: "Erfoud to Sahara Desert", desc: "Travel through Ziz Valley palm oases to Merzouga. Camel ride across the dunes for sunset and sleep in a luxury desert camp." },
+                        { day: "Day 9", title: "Sahara to Todra & Dades Gorges", desc: "Trek back on camels. Drive to Todra Gorges to view the towering red limestone cliffs, then continue to Dades Valley for the night." },
+                        { day: "Day 10", title: "Dades Gorges to Ouarzazate & Ait Benhaddou", desc: "Drive the road of a Thousand Kasbahs. Stop at Rose Valley and Skoura. Tour Ait Benhaddou castle and spend the night in the village." },
+                        { day: "Day 11", title: "Aït Benhaddou to Marrakech", desc: "Drive over Tizi n'Tichka pass to Marrakech. Free evening to see Jemaa el-Fnaa night food markets." },
+                        { day: "Day 12", title: "Marrakech Medina Tour", desc: "Guided tour of Bahia Palace, Saadian Tombs, and Majorelle Gardens. Farewell dinner." },
+                        { day: "Day 13", title: "Marrakech to Essaouira", desc: "Drive to the Atlantic coast to Essaouira. Walk the blue-and-white medina and active fishing port." },
+                        { day: "Day 14", title: "Essaouira to Casablanca Airport", desc: "Transfer directly to Casablanca Airport for departure flights." }
+                    ]
+                },
+                "coastal-atlantic-wholesale": {
+                    title: "Coastal & Atlantic Escape",
+                    theme: "b2b",
+                    badge: "B2B Wholesale Group escape",
+                    duration: "6 Days / 5 Nights",
+                    routing: "Casablanca • El Jadida • Essaouira • Marrakech",
+                    price: "$650",
+                    priceSuffix: "/ person (Net Wholesaler)",
+                    bgImage: "https://images.unsplash.com/photo-1517031388566-a36c84144415?auto=format&fit=crop&w=1200&q=80",
+                    difficulty: "Easy",
+                    groupSize: "Min 4 / Max 20",
+                    accom: "Boutique Beach Riads & Hotels",
+                    transport: "VIP Minibus or Luxury Coach",
+                    inclusions: [
+                        "5 Nights selected coastal Riad & hotel stays",
+                        "Daily breakfast, coastal fresh fish lunches",
+                        "Local guides in Essaouira, El Jadida, and Marrakech",
+                        "Argan oil cooperative visit and cooking workshop",
+                        "Private luxury transport with dedicated driver",
+                        "24/7 Operations agent back-up support"
+                    ],
+                    exclusions: [
+                        "International flights",
+                        "Travel insurance",
+                        "Dinners not listed in itinerary",
+                        "Gratuities for local guides and drivers",
+                        "Water sports rentals"
+                    ],
+                    itinerary: [
+                        { day: "Day 1", title: "Arrival in Casablanca", desc: "Airport transfer to Casablanca. Check-in to your hotel. Visit the beachfront Corniche." },
+                        { day: "Day 2", title: "Casablanca to El Jadida & Essaouira", desc: "Visit Hassan II Mosque. Drive along the Atlantic coast to El Jadida to explore the historical Portuguese Cistern and fortress. Continue south to the windy artists' hub of Essaouira." },
+                        { day: "Day 3", title: "Essaouira Seaside Exploration", desc: "Guided tour of the UNESCO-listed Essaouira Medina, the Sqala ramparts, and the busy fishing harbor. Enjoy a fresh seafood lunch by the water. Free afternoon for walking on the wide beach or shopping." },
+                        { day: "Day 4", title: "Essaouira to Marrakech", desc: "Drive inland towards Marrakech. Stop at a local Argan Oil cooperative to witness traditional oil extraction. Arrive in Marrakech for an afternoon walk around Jemaa el-Fnaa." },
+                        { day: "Day 5", title: "Marrakech Medina Tour", desc: "Guided tour of Bahia Palace, Saadian Tombs, and the colourful souks. Afternoon at leisure. Farewell dinner." },
+                        { day: "Day 6", title: "Marrakech Departure", desc: "Transfer to Marrakech Airport or Casablanca Airport for departure flights." }
+                    ]
+                },
+                "private-riad-sahara-retail": {
+                    title: "Premium Private Riad & Sahara Experience",
+                    theme: "b2c",
+                    badge: "B2C Premium Retail Private Tour",
+                    duration: "8 Days / 7 Nights",
+                    routing: "Marrakech • High Atlas • Merzouga Dunes • Fès Medinas",
+                    price: "$1,290",
+                    priceSuffix: "/ person (Starting Retail)",
+                    bgImage: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=80",
+                    difficulty: "Easy",
+                    groupSize: "Private (2-8 guests)",
+                    accom: "5-Star Luxury Boutique Riads",
+                    transport: "Luxury private 4x4 Prado or Mercedes V-Class",
+                    inclusions: [
+                        "Private multilingual driver and air-conditioned luxury 4x4",
+                        "7 Nights in luxury boutique Riads with swimming pools",
+                        "Private sunset camel ride and luxury glamping tent with private bathroom",
+                        "Private expert local guides in Marrakech, Fes, and Volubilis",
+                        "Welcome teas, mineral water in the vehicle, and luggage handling",
+                        "24/7 Direct WhatsApp concierge support"
+                    ],
+                    exclusions: [
+                        "International flights and travel insurance",
+                        "Lunches and standard drinks",
+                        "Tips for your driver and local monument guides",
+                        "Optional activities (hot air balloon, quad biking)"
+                    ],
+                    itinerary: [
+                        { day: "Day 1", title: "Marrakech Welcome", desc: "VIP private airport pickup and transfer to your luxury Riad in Marrakech Medina. Welcome tea and briefing. Dinner at a premium rooftop restaurant." },
+                        { day: "Day 2", title: "Marrakech Private Guided Tour", desc: "Explore Bahia Palace, Ben Youssef Madrasa, Majorelle Gardens, and the souks with your private guide. Evening at leisure." },
+                        { day: "Day 3", title: "Marrakech to High Atlas & Dades", desc: "Cross the High Atlas mountains. Tour the Ait Benhaddou Kasbah. Drive along the valley of roses to your luxury guest house in Dades." },
+                        { day: "Day 4", title: "Dades Gorges to Sahara Luxury Camp", desc: "Depart Dades, hike in Todra Gorges, and reach Merzouga. Embark on a private camel trek over golden dunes to your VIP desert camp. Gourmet dinner and camp fire music." },
+                        { day: "Day 5", title: "Sahara Luxury to Fès", desc: "Wake up for sunrise. Private 4x4 transfer back. Scenic drive past Ziz Valley and Middle Atlas cedar forests to Fes. Check-in to a luxury Riad." },
+                        { day: "Day 6", title: "Fès Private Medina Tour", desc: "Full day private guide to explore Fes. See royal gates, Al-Qarawiyyin, tanneries, and artisan workshops." },
+                        { day: "Day 7", title: "Fès to Volubilis & Marrakech", desc: "Depart Fes, visit Volubilis Roman ruins with a local guide, then return directly to Marrakech via the highway. Farewell dinner." },
+                        { day: "Day 8", title: "Marrakech Airport Transfer", desc: "Relax in your Riad before your private airport transfer for departure flights." }
+                    ]
+                },
+                "sahara-group-retail": {
+                    title: "Sahara Desert Join-a-Group Tour",
+                    theme: "b2c",
+                    badge: "B2C Retail Shared Group Departure",
+                    duration: "4 Days / 3 Nights",
+                    routing: "Marrakech • Aït Benhaddou • Merzouga Dunes • Ouarzazate",
+                    price: "$390",
+                    priceSuffix: "/ person (Starting Retail)",
+                    bgImage: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?auto=format&fit=crop&w=1200&q=80",
+                    difficulty: "Moderate",
+                    groupSize: "Max 15 per group",
+                    accom: "Standard Desert Camps & Hotels",
+                    transport: "Modern air-conditioned shared minibus",
+                    inclusions: [
+                        "Shared transport in comfortable A/C tourist minivan",
+                        "3 Nights accommodation (including standard desert camp)",
+                        "All breakfasts and dinners included",
+                        "Camel trek in Merzouga dunes",
+                        "Campfire Berber music session under the stars",
+                        "Shared local tour coordinator"
+                    ],
+                    exclusions: [
+                        "Flights and travel insurance",
+                        "Lunches, extra drinks and personal snacks",
+                        "Local monument entrance fees",
+                        "Tips for the driver and guides"
+                    ],
+                    itinerary: [
+                        { day: "Day 1", title: "Marrakech to Ait Benhaddou & Dades Gorges", desc: "Meet your group in Marrakech. Drive over the Tizi n'Tichka pass, visit the iconic Ait Benhaddou Kasbah, and explore the Rose Valley. Spend the night at a Dades Valley hotel." },
+                        { day: "Day 2", title: "Dades to Todra Gorges & Merzouga Camp", desc: "Drive to Todra Gorges. Walk under the 300m canyon walls. Continue to Merzouga. Ride camels into the dunes, listen to Berber drums around the campfire, and sleep in a standard desert camp." },
+                        { day: "Day 3", title: "Merzouga to Ouarzazate", desc: "Watch the sunrise, ride camels back, and depart. Drive through Draa Valley palm groves. Overnight at a hotel in Ouarzazate." },
+                        { day: "Day 4", title: "Ouarzazate back to Marrakech", desc: "Visit film studios and Taourirt Kasbah. Drive back over the Atlas mountains to end the group tour in Marrakech." }
+                    ]
+                },
+                "bespoke-solo-retail": {
+                    title: "Bespoke Morocco Solo Odyssey",
+                    theme: "b2c",
+                    badge: "B2C Custom Tailormade Solo Journey",
+                    duration: "10 Days / 9 Nights",
+                    routing: "Tangier • Chefchaouen • Fès • Sahara Dunes • Essaouira",
+                    price: "$1,750",
+                    priceSuffix: "/ person (Starting Retail)",
+                    bgImage: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80",
+                    difficulty: "Moderate",
+                    groupSize: "Solo Traveler (Customizable)",
+                    accom: "Charming Boutique Riads & Stays",
+                    transport: "High-speed Train & Private Desert Transfer",
+                    inclusions: [
+                        "High-speed Al Boraq train tickets from Tangier to Fes",
+                        "Private 4x4 desert transfer from Fes to Marrakech via Merzouga",
+                        "9 Nights in highly-rated cozy boutique Riads for solo travelers",
+                        "Camel trek and luxury desert camp overnight in Erg Chebbi",
+                        "Cooking class in Marrakech and local food tour in Fes",
+                        "24/7 Solo traveler local support line"
+                    ],
+                    exclusions: [
+                        "Flights and travel insurance",
+                        "Lunches, beverages and tips",
+                        "Optional tours not listed in itinerary"
+                    ],
+                    itinerary: [
+                        { day: "Day 1", title: "Tangier Arrival", desc: "Private pickup at Tangier airport or port. Transfer to your Medina Riad. Discover the historic Kasbah at your own pace." },
+                        { day: "Day 2", title: "Tangier to Chefchaouen", desc: "Private scenic drive to Chefchaouen. Free afternoon to wander the beautiful blue streets." },
+                        { day: "Day 3", title: "Chefchaouen to Fès", desc: "Morning drive to Fes. Check-in to a cozy traditional Riad. Join a street food tasting tour." },
+                        { day: "Day 4", title: "Fès Guided Medina Walk", desc: "Private half-day guided tour of Fes medina. Afternoon at leisure for photos or relaxing in the riad courtyard." },
+                        { day: "Day 5", title: "Fès to Merzouga Dunes", desc: "Start your private 4x4 journey across the Atlas mountains. Arrive in Merzouga, ride camels, and sleep in a gorgeous desert camp." },
+                        { day: "Day 6", title: "Merzouga to Dades Gorges", desc: "Sunrise dune walk. Drive to Todra Gorges for a short walk, then spend the night in Dades Gorges." },
+                        { day: "Day 7", title: "Dades to Ait Benhaddou & Marrakech", desc: "Visit Ait Benhaddou castle. Drive across the High Atlas to reach Marrakech. Overnight in Medina Riad." },
+                        { day: "Day 8", title: "Marrakech Cooking Class", desc: "Participate in an organic Moroccan cooking class. Free afternoon to explore the souks or visit a traditional hammam." },
+                        { day: "Day 9", title: "Marrakech to Essaouira", desc: "Drive to relaxed Essaouira on the Atlantic coast. Free evening by the port." },
+                        { day: "Day 10", title: "Essaouira to Marrakech / Casablanca Departure", desc: "Private transfer to Marrakech or Casablanca Airport for departure flights." }
+                    ]
+                }
+            };
+
+            // Get Query Parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const programId = urlParams.get('id');
+
+            // Select Target DOM Elements
+            const mainContainer = document.getElementById('mainContainer');
+            const pageTitle = document.getElementById('pageTitle');
+            const metaDesc = document.getElementById('metaDesc');
+
+            // Render Content
+            if (programId && programDatabase[programId]) {
+                const prog = programDatabase[programId];
+                
+                // Update styling theme class
+                document.body.className = `theme-${prog.theme}`;
+                
+                // Update Meta/Title
+                pageTitle.textContent = `${prog.title} | Jawaz Travel Morocco`;
+                metaDesc.setAttribute('content', `Detailed itinerary, inclusions, price and daily tour highlights for ${prog.title}.`);
+
+                // Generate Inclusions HTML
+                let inclusionsHTML = "";
+                prog.inclusions.forEach(item => {
+                    inclusionsHTML += `
+                        <div class="inc-exc-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>${item}</span>
+                        </div>
+                    `;
+                });
+
+                // Generate Exclusions HTML
+                let exclusionsHTML = "";
+                prog.exclusions.forEach(item => {
+                    exclusionsHTML += `
+                        <div class="inc-exc-item">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            <span>${item}</span>
+                        </div>
+                    `;
+                });
+
+                // Generate Itinerary HTML
+                let itineraryHTML = "";
+                prog.itinerary.forEach(day => {
+                    itineraryHTML += `
+                        <div class="timeline-item">
+                            <div class="timeline-badge"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-day">${day.day}</span>
+                                <h3 class="timeline-title">${day.title}</h3>
+                                <p class="timeline-desc">${day.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // Assemble HTML Structure
+                mainContainer.innerHTML = `
+                    <!-- Hero -->
+                    <section class="hero">
+                        <div class="hero-bg" style="background-image: url('${prog.bgImage}')"></div>
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="hero-badge"><i class="fa-solid fa-star"></i> ${prog.badge}</span>
+                            <h1>${prog.title}</h1>
+                            <div class="hero-meta">
+                                <div class="hero-meta-item">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <span>${prog.duration}</span>
+                                </div>
+                                <div class="hero-meta-item">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                    <span>${prog.routing}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="container">
+                        <!-- Details Grid -->
+                        <div class="details-grid">
+                            <!-- Left: Itinerary -->
+                            <div>
+                                <h2 class="itinerary-title">Tour Itinerary</h2>
+                                <div class="timeline">
+                                    ${itineraryHTML}
+                                </div>
+                            </div>
+
+                            <!-- Right: Summary Sidebar -->
+                            <aside class="sidebar-card">
+                                <div class="price-box">
+                                    <div class="price-title">Rate Options</div>
+                                    <div class="price-amount">${prog.price}<span>${prog.priceSuffix}</span></div>
+                                </div>
+                                
+                                <div class="spec-list">
+                                    <div class="spec-item">
+                                        <i class="fa-solid fa-mountain"></i>
+                                        <div>
+                                            <span class="spec-label">Activity Level</span>
+                                            <span class="spec-value">${prog.difficulty}</span>
+                                        </div>
+                                    </div>
+                                    <div class="spec-item">
+                                        <i class="fa-solid fa-users"></i>
+                                        <div>
+                                            <span class="spec-label">Group Size</span>
+                                            <span class="spec-value">${prog.groupSize}</span>
+                                        </div>
+                                    </div>
+                                    <div class="spec-item">
+                                        <i class="fa-solid fa-hotel"></i>
+                                        <div>
+                                            <span class="spec-label">Accommodations</span>
+                                            <span class="spec-value">${prog.accom}</span>
+                                        </div>
+                                    </div>
+                                    <div class="spec-item">
+                                        <i class="fa-solid fa-van-shuttle"></i>
+                                        <div>
+                                            <span class="spec-label">Transport Tier</span>
+                                            <span class="spec-value">${prog.transport}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a href="#inquiryFormSection" class="btn btn-theme" style="text-align: center;">
+                                    <i class="fa-solid fa-paper-plane"></i> Request Info / Book Now
+                                </a>
+                            </aside>
+                        </div>
+
+                        <!-- Inclusions & Exclusions -->
+                        <div class="inc-exc-section">
+                            <div class="inc-exc-col inclusions">
+                                <h3><i class="fa-solid fa-circle-check"></i> What's Included</h3>
+                                <div class="inc-exc-list">
+                                    ${inclusionsHTML}
+                                </div>
+                            </div>
+                            <div class="inc-exc-col exclusions">
+                                <h3><i class="fa-solid fa-circle-xmark"></i> What's Excluded</h3>
+                                <div class="inc-exc-list">
+                                    ${exclusionsHTML}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Section -->
+                        <section class="form-section" id="inquiryFormSection">
+                            <h2>Inquire About This Tour</h2>
+                            <p>Submit your details below. Our Morocco travel coordinators will review your request and contact you within 24 hours with custom quotes and availability.</p>
+                            
+                            <div class="form-card">
+                                <form id="tourInquiryForm">
+                                    <input type="hidden" name="programName" value="${prog.title}">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label" for="clientName">Your Name <span>*</span></label>
+                                            <input type="text" id="clientName" class="form-control" placeholder="John Doe" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="clientEmail">Email Address <span>*</span></label>
+                                            <input type="email" id="clientEmail" class="form-control" placeholder="john@example.com" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="clientPhone">Phone Number <span>*</span></label>
+                                            <input type="tel" id="clientPhone" class="form-control" placeholder="+1 234 567 890" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="paxCount">Number of Guests <span>*</span></label>
+                                            <input type="number" id="paxCount" class="form-control" value="2" min="1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="travelDate">Expected Travel Date <span>*</span></label>
+                                            <input type="date" id="travelDate" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="requestType">Inquiry Type <span>*</span></label>
+                                            <select id="requestType" class="form-control" style="background-color: #FAF4EE;" required>
+                                                <option value="Get a Quote">Get a Quote</option>
+                                                <option value="Check Availability">Check Availability</option>
+                                                <option value="B2B Partnerships">B2B Wholesaler request</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-span-2">
+                                            <label class="form-label" for="clientMessage">Custom Request or Requirements</label>
+                                            <textarea id="clientMessage" class="form-control" rows="5" placeholder="Share specific tier accommodations, dietary restrictions, or private modifications you need."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-submit-wrapper">
+                                        <button type="submit" class="btn btn-theme"><i class="fa-solid fa-paper-plane"></i> Send Travel Request</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </section>
+                    </div>
+                `;
+
+                // Add form submit handlers dynamically
+                const tourInquiryForm = document.getElementById('tourInquiryForm');
+                const successOverlay = document.getElementById('successModalOverlay');
+                const closeBtn = document.getElementById('modalClose');
+                const okBtn = document.getElementById('modalOkBtn');
+
+                tourInquiryForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Show modal
+                    const modalTitle = document.getElementById('modalTitle');
+                    const modalBody = document.getElementById('modalBody');
+                    
+                    if (prog.theme === 'b2b') {
+                        modalTitle.textContent = "B2B Request Received!";
+                        modalBody.textContent = `Your wholesale ground support request for "${prog.title}" has been successfully logged. Our DMC coordinator will send complete price sheets and contracts to your agency email within 24 hours.`;
+                    } else {
+                        modalTitle.textContent = "Travel Request Received!";
+                        modalBody.textContent = `Your tour inquiry for "${prog.title}" has been logged. Our Moroccan destination experts are preparing a customized day-by-day quote tailored to your dates. Check your inbox soon!`;
+                    }
+                    
+                    successOverlay.classList.add('active');
+                    tourInquiryForm.reset();
+                });
+
+                closeBtn.addEventListener('click', () => successOverlay.classList.remove('active'));
+                okBtn.addEventListener('click', () => {
+                    successOverlay.classList.remove('active');
+                    window.location.href = "index.html#programs";
+                });
+
+                // Auto set travel date min to today
+                const travelDateInput = document.getElementById('travelDate');
+                if (travelDateInput) {
+                    const today = new Date().toISOString().split('T')[0];
+                    travelDateInput.setAttribute('min', today);
+                }
+
+            } else {
+                // Not found screen
+                mainContainer.innerHTML = `
+                    <div class="container not-found">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h2>Travel Program Not Found</h2>
+                        <p style="color: var(--text-muted); max-width: 500px;">The travel itinerary link you selected is not registered or may have been modified. Please return to the homepage to explore our active Morocco itineraries.</p>
+                        <a href="index.html" class="btn btn-outline-dark"><i class="fa-solid fa-house"></i> Return to Homepage</a>
+                    </div>
+                `;
+            }
+
+            // Sticky Glass Header scroll logic
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

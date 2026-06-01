@@ -1,0 +1,9 @@
+# Ensure proper MIME types for media files
+AddType video/mp4 .mp4
+AddType video/ogg .ogv
+AddType video/webm .webm
+
+# Enable byte range requests for streaming/seeking in videos
+<IfModule mod_headers.c>
+    Header set Accept-Ranges "bytes"
+</IfModule>

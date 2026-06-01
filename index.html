@@ -1,0 +1,4440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jawaz Touriste & Travel | Morocco Travel DMC & Direct Custom Tours</title>
+    
+    <!-- Inline check to prevent splash flashing on repeat visits -->
+    <script>
+        if (localStorage.getItem('introPlayed')) {
+            document.documentElement.classList.add('intro-skipped');
+        }
+    </script>
+    <meta name="description" content="Morocco's leading travel company. We provide global travel agencies with wholesale B2B ground operations and craft premium direct tours for individual travelers.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. DESIGN SYSTEM & ROOT VARIABLES
+           ========================================== */
+        :root {
+            --primary: #C1440E;       /* Deep Terracotta - B2B Theme */
+            --primary-hover: #A33408;
+            --secondary: #D4A853;     /* Golden Sand */
+            --secondary-hover: #BF933E;
+            --dark: #1A0A00;          /* Rich Espresso */
+            --dark-light: #2A170A;    /* Lighter Espresso */
+            --light: #FDF6EC;         /* Warm Cream */
+            --light-card: #FFFFFF;    /* Pure White for card base */
+            --accent: #2D6A4F;        /* Emerald Green - B2C Theme */
+            --accent-hover: #1B4D3E;
+            --text-dark: #332215;     /* Dark text */
+            --text-muted: #6B5646;    /* Muted text */
+            --border-color: #EADCD0;  /* Soft border */
+            
+            --ff-heading: 'Playfair Display', Georgia, serif;
+            --ff-body: 'Poppins', Helvetica, sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.2s ease;
+            --shadow-sm: 0 4px 6px -1px rgba(26, 10, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(26, 10, 0, 0.08), 0 4px 6px -2px rgba(26, 10, 0, 0.03);
+            --shadow-lg: 0 20px 25px -5px rgba(26, 10, 0, 0.1), 0 10px 10px -5px rgba(26, 10, 0, 0.04);
+            --shadow-premium: 0 30px 60px -15px rgba(26, 10, 0, 0.15);
+        }
+
+        /* ==========================================
+           2. BASE STYLES & RESET
+           ========================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: var(--ff-body);
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--ff-heading);
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            border: none;
+            background: none;
+            outline: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+        }
+
+        section {
+            padding: 6.5rem 0;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4.5rem 0;
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-header .section-tag {
+            font-family: var(--ff-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-header.b2c-header .section-tag {
+            color: var(--accent); /* Emerald for B2C */
+        }
+
+        .section-header h2 {
+            font-size: 2.75rem;
+            margin-bottom: 1.25rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* SCROLL REVEAL UTILITIES */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.95rem 2.25rem;
+            font-family: var(--ff-body);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(193, 68, 14, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(193, 68, 14, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--light);
+            border: 2px solid var(--light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.25);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.35);
+        }
+
+        .btn-outline-dark {
+            background-color: transparent;
+            color: var(--dark);
+            border: 2px solid var(--dark);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--dark);
+            color: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           3. NAVBAR (UPDATED FOR DUAL AUDIENCE)
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 1.5rem 0;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 10, 0, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 0.85rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 1.75rem;
+            color: var(--secondary);
+        }
+
+        .logo-img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+            transition: var(--transition-smooth);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: var(--ff-heading);
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--light);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+            font-weight: 400;
+            font-size: 1.5rem;
+            margin-left: 0.25rem;
+        }
+
+        /* Desktop Nav Menu with explicit segmentation links */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.85rem;
+        }
+
+        .nav-link {
+            color: rgba(253, 246, 236, 0.85);
+            font-weight: 500;
+            font-size: 0.92rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Accent Separation in Nav for segments */
+        .nav-link-b2b {
+            color: #FFC09F; /* Soft terracotta hint */
+        }
+        
+        .nav-link-b2c {
+            color: #A3E2C9; /* Soft emerald hint */
+        }
+
+        .header-ctas-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .header-ctas-group .btn {
+            padding: 0.6rem 1.25rem;
+            font-size: 0.85rem;
+            border-radius: 4px;
+        }
+
+        /* Mobile Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--light);
+            transition: var(--transition-smooth);
+        }
+
+        /* Hamburger Open States */
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        @media (max-width: 1024px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: var(--dark);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+                flex-direction: column;
+                justify-content: center;
+                gap: 1.5rem;
+                transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                z-index: 999;
+                padding: 4rem 2rem;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                font-size: 1.15rem;
+                color: var(--light);
+                width: 100%;
+                text-align: left;
+            }
+
+            .header-ctas-group {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1.5rem;
+                gap: 1rem;
+            }
+
+            .header-ctas-group .btn {
+                width: 100%;
+                padding: 0.85rem 1.5rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ==========================================
+           4. HERO SECTION (WITH DUAL CTA PATHS)
+           ========================================== */
+        .hero {
+            height: 100vh;
+            min-height: 750px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: var(--light);
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-image: linear-gradient(rgba(26, 10, 0, 0.55), rgba(26, 10, 0, 0.8)), 
+                              url('https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            will-change: transform;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 950px;
+            margin-top: 4rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(212, 168, 83, 0.15);
+            border: 1px solid rgba(212, 168, 83, 0.4);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            margin-bottom: 1.75rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--light);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            font-family: var(--ff-heading);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(253, 246, 236, 0.9);
+            margin-bottom: 3.25rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-ctas .btn {
+            min-width: 250px;
+            padding: 1.15rem 2.25rem;
+            font-size: 1rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(253, 246, 236, 0.6);
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition-smooth);
+        }
+
+        .scroll-indicator:hover {
+            color: var(--secondary);
+        }
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .scroll-indicator-mouse {
+            width: 24px;
+            height: 38px;
+            border: 2px solid currentColor;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator-wheel {
+            width: 4px;
+            height: 8px;
+            background-color: currentColor;
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll-wheel 1.6s infinite;
+        }
+
+        @keyframes scroll-wheel {
+            0% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, 15px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.05rem;
+                margin-bottom: 2.5rem;
+            }
+            .hero-ctas {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            .hero-ctas .btn {
+                width: 100%;
+                min-width: unset;
+            }
+        }
+
+        /* ==========================================
+           5. "FOR TRAVELERS" SERVICES (NEW B2C SECTION)
+           ========================================== */
+        .for-travelers {
+            background-color: var(--light-card);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .traveler-services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .traveler-services-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .service-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 3rem 2.25rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(45, 106, 79, 0.4); /* Emerald border highlight */
+        }
+
+        .service-icon-box {
+            width: 75px;
+            height: 75px;
+            background-color: rgba(45, 106, 79, 0.08); /* light emerald */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-icon-box i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .service-card:hover .service-icon-box {
+            background-color: var(--accent);
+        }
+
+        .service-card:hover .service-icon-box i {
+            color: var(--light);
+        }
+
+        .service-card h3 {
+            font-family: var(--ff-heading);
+            font-size: 1.65rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .service-card .btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* ==========================================
+           6. WHY MOROCCO SECTION
+           ========================================== */
+        .why-morocco {
+            background-color: var(--light);
+            z-index: 1;
+        }
+
+        .why-morocco-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .why-morocco-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .why-morocco-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .stat-card {
+            background-color: var(--light-card);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--secondary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(212, 168, 83, 0.4);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-icon {
+            font-size: 2.25rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-family: var(--ff-heading);
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .stat-card h3 {
+            font-family: var(--ff-body);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           7. DESTINATIONS SECTION
+           ========================================== */
+        .destinations {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow: hidden;
+        }
+
+        .destinations .section-header h2 {
+            color: var(--light);
+        }
+
+        .destinations .section-header p {
+            color: rgba(253, 246, 236, 0.75);
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .dest-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 380px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(253, 246, 236, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .dest-card.size-lg { grid-column: span 6; }
+        .dest-card.size-md { grid-column: span 4; }
+        .dest-card.size-sm { grid-column: span 3; }
+
+        @media (max-width: 1024px) {
+            .dest-card.size-lg, .dest-card.size-md, .dest-card.size-sm {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .dest-card.size-lg, .dest-card.size-md, .dest-card.size-sm {
+                grid-column: span 12;
+                height: 300px;
+            }
+        }
+
+        .dest-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        .dest-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(26, 10, 0, 0.95) 0%, rgba(26, 10, 0, 0.5) 50%, rgba(26, 10, 0, 0) 100%);
+            z-index: 2;
+            transition: var(--transition-smooth);
+        }
+
+        .dest-card:hover .dest-overlay {
+            background: linear-gradient(to top, rgba(193, 68, 14, 0.95) 0%, rgba(26, 10, 0, 0.6) 50%, rgba(26, 10, 0, 0.2) 100%);
+        }
+
+        .dest-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.25rem;
+            z-index: 3;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+        }
+
+        .dest-card:hover .dest-content {
+            transform: translateY(0);
+        }
+
+        .dest-name {
+            font-size: 1.75rem;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .dest-desc {
+            font-size: 0.9rem;
+            color: rgba(253, 246, 236, 0.8);
+            margin-bottom: 1.25rem;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .dest-card:hover .dest-desc {
+            opacity: 1;
+            max-height: 80px;
+        }
+
+        .dest-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            transition: var(--transition-smooth);
+        }
+
+        .dest-card:hover .dest-btn {
+            color: var(--light);
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .dest-card:hover .dest-img {
+            transform: scale(1.1);
+        }
+
+        /* ==========================================
+           8. PROGRAMS SECTION (UPDATED WITH TABS)
+           ========================================== */
+        .programs {
+            background-color: var(--light);
+        }
+
+        /* Elegant Program Tab Controllers */
+        .programs-tab-control {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            font-family: var(--ff-body);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            cursor: pointer;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Default states for tabs */
+        .tab-btn-b2b {
+            color: var(--primary);
+            background-color: rgba(193, 68, 14, 0.06);
+        }
+
+        .tab-btn-b2b.active {
+            background-color: var(--primary);
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(193, 68, 14, 0.25);
+        }
+
+        .tab-btn-b2c {
+            color: var(--accent);
+            background-color: rgba(45, 106, 79, 0.06);
+        }
+
+        .tab-btn-b2c.active {
+            background-color: var(--accent);
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.25);
+        }
+
+        .tab-pane {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .tab-pane.active {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .tab-pane.active {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .program-card {
+            background-color: var(--light-card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-premium);
+            border-color: rgba(193, 68, 14, 0.2);
+        }
+
+        .program-card.b2c-card:hover {
+            border-color: rgba(45, 106, 79, 0.2);
+        }
+
+        .prog-img-wrapper {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .prog-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .program-card:hover .prog-img {
+            transform: scale(1.05);
+        }
+
+        .prog-duration {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 0.4rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .program-card.b2c-card .prog-duration {
+            background-color: var(--accent); /* Emerald for retail */
+        }
+
+        .prog-content {
+            padding: 2.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .prog-title {
+            font-size: 1.85rem;
+            color: var(--dark);
+        }
+
+        .prog-destinations {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .program-card.b2c-card .prog-destinations {
+            color: var(--accent);
+        }
+
+        .prog-destinations i {
+            font-size: 1rem;
+        }
+
+        .prog-highlights {
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.25rem 0;
+        }
+
+        .prog-highlights h4 {
+            font-family: var(--ff-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .highlight-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .highlight-item i {
+            color: var(--accent);
+            font-size: 0.95rem;
+        }
+
+        .prog-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .prog-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .price-value {
+            font-family: var(--ff-heading);
+            font-size: 1.85rem;
+            color: var(--dark);
+            font-weight: 800;
+            display: flex;
+            align-items: baseline;
+            gap: 0.15rem;
+        }
+
+        .price-value span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 640px) {
+            .prog-content {
+                padding: 1.5rem;
+            }
+            .prog-title {
+                font-size: 1.5rem;
+            }
+            .highlight-list {
+                grid-template-columns: 1fr;
+            }
+            .prog-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            .prog-footer .btn {
+                width: 100%;
+            }
+            .programs-tab-control {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .tab-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ==========================================
+           9. HOW IT WORKS (B2B TIMELINE)
+           ========================================== */
+        .how-it-works {
+            background-color: var(--dark-light);
+            color: var(--light);
+            border-top: 1px solid rgba(212, 168, 83, 0.1);
+        }
+
+        .how-it-works .section-header h2 {
+            color: var(--light);
+        }
+
+        .how-it-works .section-header p {
+            color: rgba(253, 246, 236, 0.7);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 3rem 0;
+            z-index: 1;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background-color: rgba(212, 168, 83, 0.2);
+            z-index: -1;
+        }
+
+        .timeline-step {
+            width: 22%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--dark);
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            font-family: var(--ff-heading);
+            color: var(--secondary);
+            transition: var(--transition-smooth);
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.15);
+        }
+
+        .timeline-step:hover .step-number {
+            background-color: var(--secondary);
+            color: var(--dark);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(212, 168, 83, 0.4);
+        }
+
+        .timeline-step h3 {
+            font-family: var(--ff-body);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .timeline-step p {
+            color: rgba(253, 246, 236, 0.7);
+            font-size: 0.9rem;
+            max-width: 220px;
+        }
+
+        @media (max-width: 900px) {
+            .timeline {
+                flex-direction: column;
+                gap: 3rem;
+                align-items: flex-start;
+                margin-left: 2rem;
+            }
+            .timeline::before {
+                top: 0;
+                left: 50px;
+                width: 2px;
+                height: calc(100% - 100px);
+            }
+            .timeline-step {
+                width: 100%;
+                flex-direction: row;
+                text-align: left;
+                gap: 2rem;
+            }
+            .step-number {
+                flex-shrink: 0;
+            }
+            .timeline-step p {
+                max-width: 100%;
+            }
+        }
+
+        /* ==========================================
+           10. WHY PARTNER WITH US SECTION
+           ========================================== */
+        .why-partner {
+            background-color: var(--light);
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .partner-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .partner-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .partner-card {
+            background-color: var(--light-card);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .partner-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(45, 106, 79, 0.3);
+        }
+
+        .partner-icon-box {
+            width: 65px;
+            height: 65px;
+            background-color: rgba(45, 106, 79, 0.08);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .partner-icon-box i {
+            font-size: 1.75rem;
+            color: var(--accent);
+        }
+
+        .partner-card:hover .partner-icon-box {
+            background-color: var(--accent);
+        }
+
+        .partner-card:hover .partner-icon-box i {
+            color: var(--light);
+        }
+
+        .partner-card h3 {
+            font-family: var(--ff-body);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .partner-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================
+           11. TESTIMONIALS SECTION (SLIDER)
+           ========================================== */
+        .testimonials {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow: hidden;
+            border-top: 1px solid rgba(212, 168, 83, 0.15);
+            border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+        }
+
+        .testimonials .section-header h2 {
+            color: var(--light);
+        }
+
+        .testimonials .section-header p {
+            color: rgba(253, 246, 236, 0.7);
+        }
+
+        .testimonial-slider-container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 3rem;
+        }
+
+        .testimonial-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .testimonial-slides {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 0.25rem;
+            color: var(--secondary);
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-quote {
+            font-family: var(--ff-heading);
+            font-size: 1.85rem;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.5;
+            color: rgba(253, 246, 236, 0.95);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-quote::before, .testimonial-quote::after {
+            font-family: var(--ff-heading);
+            font-size: 4rem;
+            color: rgba(212, 168, 83, 0.15);
+            position: absolute;
+            z-index: -1;
+            line-height: 1;
+        }
+
+        .testimonial-quote::before {
+            content: '“';
+            top: -2.5rem;
+            left: -2rem;
+        }
+
+        .testimonial-quote::after {
+            content: '”';
+            bottom: -4.5rem;
+            right: -2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-name {
+            font-family: var(--ff-body);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .author-agency {
+            font-size: 0.9rem;
+            color: rgba(253, 246, 236, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-flag {
+            width: 20px;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(253, 246, 236, 0.05);
+            border: 1px solid rgba(253, 246, 236, 0.15);
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            z-index: 10;
+        }
+
+        .slider-arrow:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+            border-color: var(--secondary);
+        }
+
+        .slider-arrow-prev { left: -1.5rem; }
+        .slider-arrow-next { right: -1.5rem; }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 3rem;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(253, 246, 236, 0.2);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .slider-dot.active {
+            background-color: var(--secondary);
+            width: 28px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-slider-container {
+                padding: 0 1rem;
+            }
+            .testimonial-quote {
+                font-size: 1.35rem;
+            }
+            .slider-arrow {
+                display: none;
+            }
+        }
+
+        /* ==========================================
+           12. COMMON FORM STYLING & CONTAINERS
+           ========================================== */
+        .form-card {
+            background-color: var(--light-card);
+            border-radius: 12px;
+            padding: 4rem;
+            box-shadow: var(--shadow-premium);
+            border: 1px solid var(--border-color);
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .form-card-accent {
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .form-card-accent::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--accent); /* Emerald border B2C */
+            border-radius: 12px 12px 0 0;
+        }
+
+        .form-card-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--primary); /* Terracotta border B2B */
+            border-radius: 12px 12px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .form-group.col-span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.col-span-2 {
+                grid-column: span 1;
+            }
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-label span {
+            color: var(--primary);
+            margin-left: 0.15rem;
+        }
+
+        .form-card-accent .form-label span {
+            color: var(--accent);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: #FAF4EE;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.9rem 1.25rem;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background-color: var(--light-card);
+            box-shadow: 0 0 0 3px rgba(193, 68, 14, 0.1);
+        }
+
+        .form-card-accent .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+
+        .form-control-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C1440E'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.25rem center;
+            background-size: 1.5rem;
+            padding-right: 3rem;
+        }
+
+        .form-card-accent .form-control-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232D6A4F'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+        }
+
+        /* Checkbox Grid */
+        .checkbox-label-header {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            background-color: #FAF4EE;
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 640px) {
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            user-select: none;
+        }
+
+        .checkbox-item input {
+            display: none;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            background-color: var(--light-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+
+        .custom-checkbox i {
+            color: var(--light);
+            font-size: 0.75rem;
+            transform: scale(0);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* B2B checkboxes color (Primary/Terracotta) */
+        .form-card-primary .checkbox-item input:checked + .custom-checkbox {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .form-card-primary .checkbox-item input:checked + .custom-checkbox i {
+            transform: scale(1);
+        }
+
+        .form-card-primary .checkbox-item:hover .custom-checkbox {
+            border-color: var(--primary);
+        }
+
+        /* B2C checkboxes color (Accent/Emerald) */
+        .form-card-accent .checkbox-item input:checked + .custom-checkbox {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .form-card-accent .checkbox-item input:checked + .custom-checkbox i {
+            transform: scale(1);
+        }
+
+        .form-card-accent .checkbox-item:hover .custom-checkbox {
+            border-color: var(--accent);
+        }
+
+        /* Highlight Flash animation */
+        .checkbox-item.highlight-flash {
+            animation: flash-gold 1.5s ease-out;
+            padding: 0.25rem;
+            border-radius: 4px;
+        }
+
+        @keyframes flash-gold {
+            0% { background-color: rgba(212, 168, 83, 0.45); }
+            100% { background-color: transparent; }
+        }
+
+        /* Form validation error classes */
+        .form-group.has-error .form-control {
+            border-color: #D9383A;
+            box-shadow: 0 0 0 3px rgba(217, 56, 58, 0.1);
+        }
+
+        .form-error-msg {
+            color: #D9383A;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: absolute;
+            bottom: -1.25rem;
+            left: 0.25rem;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: var(--transition-fast);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .form-group.has-error .form-error-msg {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-submit-wrapper {
+            margin-top: 2.25rem;
+            text-align: center;
+        }
+
+        .form-submit-wrapper .btn {
+            width: 100%;
+            max-width: 340px;
+        }
+
+        /* ==========================================
+           13. INDIVIDUAL TRAVELER INQUIRY FORM (NEW B2C SECTION)
+           ========================================== */
+        .traveler-form-section {
+            background-color: #F8F1E7; /* Slightly darker warm cream for separation */
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ==========================================
+           14. PARTNERSHIP REQUEST FORM (B2B SECTION)
+           ========================================== */
+        .partnership-form {
+            background-color: var(--light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ==========================================
+           15. SUCCESS MODAL
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 10, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-modal {
+            background-color: var(--light-card);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 540px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-premium);
+            border: 2px solid var(--secondary);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .modal-overlay.active .success-modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .success-icon-wrapper {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: rgba(45, 106, 79, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem auto;
+            border: 2px solid var(--accent);
+        }
+
+        .success-icon-wrapper.b2b-theme {
+            background-color: rgba(193, 68, 14, 0.08);
+            border-color: var(--primary);
+        }
+
+        .success-icon-wrapper i {
+            font-size: 3rem;
+            color: var(--accent);
+        }
+
+        .success-icon-wrapper.b2b-theme i {
+            color: var(--primary);
+        }
+
+        .success-modal h3 {
+            font-size: 2.25rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .success-modal p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2.25rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           16. FOOTER (UPDATED WITH DUAL CTAS)
+           ========================================== */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 5rem 0 2rem 0;
+            border-top: 1px solid rgba(212, 168, 83, 0.15);
+        }
+
+        /* Brand new dual audience B2B vs B2C footer boxes */
+        .footer-dual-ctas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+            border-bottom: 1px solid rgba(253, 246, 236, 0.15);
+            padding-bottom: 3.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-dual-ctas {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding-bottom: 2.5rem;
+            }
+        }
+
+        .footer-cta-box {
+            background-color: rgba(253, 246, 236, 0.03);
+            border: 1px solid rgba(253, 246, 236, 0.08);
+            border-radius: 8px;
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-cta-box:hover {
+            background-color: rgba(253, 246, 236, 0.06);
+            transform: translateY(-4px);
+        }
+
+        .footer-cta-box.box-b2b {
+            border-left: 4px solid var(--secondary);
+        }
+
+        .footer-cta-box.box-b2c {
+            border-left: 4px solid var(--accent);
+        }
+
+        .footer-cta-box h3 {
+            font-family: var(--ff-body);
+            font-size: 1.25rem;
+            color: var(--light);
+            font-weight: 600;
+        }
+
+        .footer-cta-box p {
+            color: rgba(253, 246, 236, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-cta-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .box-b2b .footer-cta-link {
+            color: var(--secondary);
+        }
+
+        .box-b2c .footer-cta-link {
+            color: #A3E2C9; /* green shade */
+        }
+
+        .footer-cta-box:hover .footer-cta-link {
+            transform: translateX(6px);
+        }
+
+        /* Footer Multi columns details */
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo .logo-text {
+            color: var(--light);
+        }
+
+        .footer-desc {
+            color: rgba(253, 246, 236, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            max-width: 320px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(253, 246, 236, 0.05);
+            border: 1px solid rgba(253, 246, 236, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--light);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-family: var(--ff-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--secondary);
+            margin-bottom: 1.75rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-links a {
+            color: rgba(253, 246, 236, 0.75);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a::before {
+            content: '›';
+            font-size: 1.25rem;
+            line-height: 1;
+            color: var(--secondary);
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-links a:hover::before {
+            color: var(--light);
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            color: rgba(253, 246, 236, 0.75);
+            font-size: 0.95rem;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.15rem;
+            margin-top: 0.15rem;
+        }
+
+        .contact-item a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(253, 246, 236, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(253, 246, 236, 0.5);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom a {
+            color: rgba(253, 246, 236, 0.65);
+        }
+
+        .footer-bottom a:hover {
+            color: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ==========================================
+           17. FLOATING ACTIONS
+           ========================================== */
+        .float-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 99;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-btn i {
+            font-size: 2rem;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 75px;
+            background-color: var(--dark);
+            color: var(--light);
+            white-space: nowrap;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(212, 168, 83, 0.3);
+        }
+
+        .whatsapp-btn:hover .whatsapp-tooltip {
+            opacity: 1;
+            right: 70px;
+        }
+
+        .whatsapp-pulse {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #25D366;
+            opacity: 0.7;
+            animation: pulse-whatsapp 2s infinite ease-out;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        .back-to-top {
+            background-color: var(--primary);
+            color: var(--light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            border: 1px solid rgba(253, 246, 236, 0.2);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top i {
+            font-size: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .float-actions {
+                bottom: 1.25rem;
+                right: 1.25rem;
+            }
+            .back-to-top {
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+        /* Cinematic Intro Splash Screen */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1A0A00;
+            z-index: 99999;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+        .intro-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .intro-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: none;
+        }
+        .intro-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            z-index: 1;
+            animation: kenBurnsFade 15s infinite;
+        }
+        .intro-slide:nth-child(1) {
+            background-image: url('https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=1920&q=80');
+            animation-delay: 0s;
+        }
+        .intro-slide:nth-child(2) {
+            background-image: url('https://images.unsplash.com/photo-1597212618440-8062a50d88b7?auto=format&fit=crop&w=1920&q=80');
+            animation-delay: 3s;
+        }
+        .intro-slide:nth-child(3) {
+            background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1920&q=80');
+            animation-delay: 6s;
+        }
+        .intro-slide:nth-child(4) {
+            background-image: url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1920&q=80');
+            animation-delay: 9s;
+        }
+        .intro-slide:nth-child(5) {
+            background-image: url('https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=1920&q=80');
+            animation-delay: 12s;
+        }
+        @keyframes kenBurnsFade {
+            0% { opacity: 0; transform: scale(1) translate(0, 0); }
+            6% { opacity: 1; }
+            20% { opacity: 1; }
+            26% { opacity: 0; transform: scale(1.1) translate(1%, -1%); }
+            100% { opacity: 0; }
+        }
+        .intro-vignette {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(26,10,0,0.15) 0%, rgba(26,10,0,0.85) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .intro-center-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: var(--light);
+            max-width: 600px;
+            padding: 2rem;
+        }
+        .intro-logo-icon {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            animation: introFadeInDown 1.2s ease forwards;
+            display: inline-block;
+            opacity: 0;
+        }
+        .intro-logo-text {
+            font-family: var(--ff-heading);
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--light);
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+            animation: introFadeInDown 1.2s ease 0.2s forwards;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .intro-logo-text span {
+            color: var(--secondary);
+            font-weight: 400;
+            font-size: 2.75rem;
+            margin-left: 0.25rem;
+        }
+        .intro-tagline {
+            font-family: var(--ff-heading);
+            font-size: 1.5rem;
+            font-style: italic;
+            color: rgba(253, 246, 236, 0.85);
+            font-weight: 400;
+            animation: introFadeInUp 1.2s ease 0.6s forwards;
+            opacity: 0;
+        }
+        @keyframes introFadeInDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes introFadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .intro-sound-btn {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 4;
+            background: rgba(26, 10, 0, 0.35);
+            border: 1px solid rgba(253, 246, 236, 0.2);
+            color: var(--light);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .intro-sound-btn:hover {
+            background: var(--light);
+            color: var(--dark);
+            border-color: var(--light);
+        }
+        .skip-intro-btn {
+            position: absolute;
+            bottom: 3rem;
+            right: 3rem;
+            z-index: 4;
+            background: transparent;
+            border: 1px solid rgba(253, 246, 236, 0.3);
+            color: var(--light);
+            padding: 0.6rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            animation: introFadeIn 1s ease 2s forwards;
+        }
+        .skip-intro-btn:hover {
+            background: var(--light);
+            color: var(--dark);
+            border-color: var(--light);
+            transform: translateX(3px);
+        }
+        @keyframes introFadeIn {
+            0% { opacity: 0; pointer-events: none; }
+            100% { opacity: 0.85; pointer-events: auto; }
+        }
+        .intro-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(253, 246, 236, 0.1);
+            z-index: 4;
+        }
+        #introProgressBar {
+            width: 0%;
+            height: 100%;
+            background: var(--secondary);
+            transition: width 0.1s linear;
+        }
+
+        /* Scroll Lock for body when intro is running */
+        body.intro-active {
+            overflow: hidden !important;
+        }
+
+        /* Fade-in for main content */
+        .main-content-fade {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .main-content-fade.visible {
+            opacity: 1;
+        }
+
+        /* Instant view for repeat visitors */
+        html.intro-skipped .main-content-fade {
+            opacity: 1 !important;
+            transition: none !important;
+        }
+        html.intro-skipped .intro-overlay {
+            display: none !important;
+        }
+        html.intro-skipped body.intro-active {
+            overflow: auto !important;
+        }
+    </style>
+</head>
+<body class="intro-active">
+
+    <!-- ==========================================
+       CINEMATIC INTRO SPLASH OVERLAY
+       ========================================== -->
+    <div id="introOverlay" class="intro-overlay">
+        <!-- Fullscreen Video for Desktop -->
+        <video id="introVideo" class="intro-video" playsinline muted autoplay preload="auto">
+            <source src="img/Entrer%20web%20jawaztouristetravel.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Animated Slideshow for Mobile -->
+        <div id="introSlideshow" class="intro-slideshow">
+            <div class="intro-slide"></div>
+            <div class="intro-slide"></div>
+            <div class="intro-slide"></div>
+            <div class="intro-slide"></div>
+            <div class="intro-slide"></div>
+        </div>
+        
+
+        
+        <!-- Ambient Sound Toggle -->
+        <button id="introSoundBtn" class="intro-sound-btn" aria-label="Toggle ambient music">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+        
+        <!-- Skip Intro Button -->
+        <button id="skipIntroBtn" class="skip-intro-btn">Skip Intro <i class="fa-solid fa-arrow-right-long"></i></button>
+        
+        <!-- Progress Bar -->
+        <div class="intro-progress">
+            <div id="introProgressBar"></div>
+        </div>
+    </div>
+
+    <!-- Main Website Content Wrapper -->
+    <div id="mainContent" class="main-content-fade">
+
+    <!-- ==========================================
+       1. NAVBAR / HEADER
+       ========================================== -->
+    <header id="header">
+        <div class="container nav-container">
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                <img src="img/logo..png" alt="Jawaz Travel Logo" class="logo-img">
+                <div class="logo-text">JAWAZ<span>TRAVEL</span></div>
+            </a>
+            
+            <!-- Unified B2B & B2C Responsive Links -->
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#why-partner" class="nav-link nav-link-b2b">For Agencies</a>
+                <a href="#travelers-style" class="nav-link nav-link-b2c">For Travelers</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="#programs" class="nav-link">Programs</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                
+                <!-- Double direct form triggers in menu -->
+                <div class="header-ctas-group">
+                    <a href="#partnership-form" class="btn btn-primary"><i class="fa-solid fa-handshake"></i> Agency Partner</a>
+                    <a href="#traveler-inquiry" class="btn btn-accent"><i class="fa-solid fa-compass"></i> Book A Trip</a>
+                </div>
+            </nav>
+
+            <!-- Hamburger Button -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+       2. HERO SECTION (WITH DUAL AUDIENCE CTAS)
+       ========================================== -->
+    <section class="hero" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge reveal">
+                    <i class="fa-solid fa-shield-halved"></i> Licensed Moroccan Tour Operator & DMC
+                </div>
+                <h1 class="reveal reveal-delay-1">Experience the Magic of Morocco</h1>
+                <p class="reveal reveal-delay-2">
+                    Morocco's leading travel experts. Delivering professional wholesale ground operations for global travel agencies 
+                    and premium, custom-designed private journeys for direct travelers.
+                </p>
+                <!-- Split CTA pathways -->
+                <div class="hero-ctas reveal reveal-delay-3">
+                    <a href="#partnership-form" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> I'm a Travel Agency</a>
+                    <a href="#traveler-inquiry" class="btn btn-accent"><i class="fa-solid fa-person-hiking"></i> I'm a Traveler</a>
+                </div>
+            </div>
+        </div>
+        
+        <a href="#travelers-style" class="scroll-indicator" id="scrollIndicator">
+            <span>Explore Options</span>
+            <div class="scroll-indicator-mouse">
+                <div class="scroll-indicator-wheel"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- ==========================================
+       3. "FOR TRAVELERS" SECTIONS (NEW B2C SECTION)
+       ========================================== -->
+    <section class="for-travelers" id="travelers-style">
+        <div class="container">
+            <div class="section-header b2c-header reveal">
+                <span class="section-tag">Travel Morocco Your Way</span>
+                <h2>Crafting Unforgettable Journeys</h2>
+                <p>Whether you seek total exclusivity, a social budget-friendly departure, or a completely personalized adventure, we handle everything locally.</p>
+            </div>
+            
+            <div class="traveler-services-grid">
+                <!-- Card 1: Private Tour -->
+                <div class="service-card reveal">
+                    <div class="service-icon-box"><i class="fa-solid fa-car-side"></i></div>
+                    <h3>Private Tour</h3>
+                    <p>Travel exclusively with your own group, family, or partner. Experience total flexibility with a dedicated private multilingual driver, modern 4x4 or minivan, and custom guides.</p>
+                    <button class="btn btn-outline-dark traveler-quote-trigger" data-style-select="Mid-range Comfort"><i class="fa-solid fa-file-invoice-dollar"></i> Get a Quote</button>
+                </div>
+                
+                <!-- Card 2: Join a Group -->
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon-box"><i class="fa-solid fa-people-group"></i></div>
+                    <h3>Join a Group</h3>
+                    <p>Meet and connect with fellow international travelers on our scheduled fixed-date group departures. Experience the best value Sahara safaris, city walks, and iconic Atlas hikes.</p>
+                    <button class="btn btn-outline-dark traveler-quote-trigger" data-style-select="Budget Backpacker"><i class="fa-solid fa-ticket"></i> Get a Quote</button>
+                </div>
+                
+                <!-- Card 3: Custom Itinerary -->
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon-box"><i class="fa-solid fa-sliders"></i></div>
+                    <h3>Custom Itinerary</h3>
+                    <p>Tell us your dream destinations, dates, and budget levels. Our Morocco destination specialists build an exceptional day-by-day whitelabel travel layout tailored to you.</p>
+                    <button class="btn btn-outline-dark traveler-quote-trigger" data-style-select="Luxury Experience"><i class="fa-solid fa-wand-magic-sparkles"></i> Get a Quote</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       4. WHY MOROCCO SECTION
+       ========================================== -->
+    <section class="why-morocco" id="why-morocco">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">A World-Class Destination</span>
+                <h2>Why Visit or Send Clients to Morocco?</h2>
+                <p>Morocco is a sensory masterpiece, linking ancient Berber heritage with modern infrastructure. Give travelers a journey that stands out.</p>
+            </div>
+            
+            <div class="why-morocco-grid">
+                <!-- Card 1 -->
+                <div class="stat-card reveal">
+                    <div class="stat-icon"><i class="fa-solid fa-users-rays"></i></div>
+                    <div class="stat-number">13+ Million</div>
+                    <h3>Annual Visitors</h3>
+                    <p>One of the world's fastest-growing tourist markets, promising strong client demand and repeat bookings.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="stat-card reveal reveal-delay-1">
+                    <div class="stat-icon"><i class="fa-solid fa-landmark-dome"></i></div>
+                    <div class="stat-number">9 UNESCO</div>
+                    <h3>World Heritage Cities</h3>
+                    <p>From Fès' medieval labyrinth to Marrakech's red walls and ancient Essaouira ramparts.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="stat-card reveal reveal-delay-2">
+                    <div class="stat-icon"><i class="fa-solid fa-sun"></i></div>
+                    <div class="stat-number">365 Days</div>
+                    <h3>Year-Round Destination</h3>
+                    <p>Winter sun in the Sahara, warm beaches in summer, and beautiful mountain hikes in spring and autumn.</p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="stat-card reveal">
+                    <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="stat-number">Safe & Secure</div>
+                    <h3>Peaceful Hospitality</h3>
+                    <p>Acclaimed globally for safety, political stability, and the immense hospitality of its citizens.</p>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="stat-card reveal reveal-delay-1">
+                    <div class="stat-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                    <div class="stat-number">Diverse</div>
+                    <h3>Breathtaking Landscapes</h3>
+                    <p>Snowy High Atlas peaks, endless golden Sahara sand dunes, and vibrant Atlantic ports.</p>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="stat-card reveal reveal-delay-2">
+                    <div class="stat-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <div class="stat-number">Rich Culture</div>
+                    <h3>World-Class Flavors</h3>
+                    <p>Authentic aromatic cuisine, intricate geometric mosaics, and rich Andalusian-Arabic-Berber history.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       5. DESTINATIONS SECTION
+       ========================================== -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Morocco's Finest Jewels</span>
+                <h2>Explore Our Destinations</h2>
+                <p>We operate in Morocco's most inspiring regions. Select key locations to include in your travelers' next tailormade package.</p>
+            </div>
+            
+            <div class="destinations-grid">
+                <!-- Marrakech (size-lg) -->
+                <div class="dest-card size-lg reveal" onclick="window.location.href='destination-detail.html?id=marrakech'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1597212618440-8062a50d88b7?auto=format&fit=crop&w=800&q=80" alt="Marrakech">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Marrakech</h3>
+                        <p class="dest-desc">The vibrant Red City. Legendary riads, sensory medinas, beautiful palace ruins, and luxury lifestyle experiences.</p>
+                        <a href="destination-detail.html?id=marrakech" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Fès (size-md) -->
+                <div class="dest-card size-md reveal reveal-delay-1" onclick="window.location.href='destination-detail.html?id=fes'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80" alt="Fès">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Fès</h3>
+                        <p class="dest-desc">Morocco's cultural and spiritual heartbeat. Home to the world's largest pedestrianized medieval medina.</p>
+                        <a href="destination-detail.html?id=fes" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Chefchaouen (size-sm) -->
+                <div class="dest-card size-sm reveal reveal-delay-2" onclick="window.location.href='destination-detail.html?id=chefchaouen'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Chefchaouen">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Chefchaouen</h3>
+                        <p class="dest-desc">The famous Blue Pearl tucked in the Rif mountains. Dreamy pastel alleys.</p>
+                        <a href="destination-detail.html?id=chefchaouen" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Sahara Desert (size-sm) -->
+                <div class="dest-card size-sm reveal" onclick="window.location.href='destination-detail.html?id=sahara-desert'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=800&q=80" alt="Sahara Desert">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Sahara Desert</h3>
+                        <p class="dest-desc">Endless rolling golden dunes. Camel treks and luxury star-gazing desert camps.</p>
+                        <a href="destination-detail.html?id=sahara-desert" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Essaouira (size-lg) -->
+                <div class="dest-card size-lg reveal reveal-delay-1" onclick="window.location.href='destination-detail.html?id=essaouira'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=800&q=80" alt="Essaouira">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Essaouira</h3>
+                        <p class="dest-desc">The coastal fortress of wind and art. Blue fishing boats, active ports, fresh seafood, and relaxed beach walks.</p>
+                        <a href="destination-detail.html?id=essaouira" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Casablanca (size-md) -->
+                <div class="dest-card size-md reveal reveal-delay-2" onclick="window.location.href='destination-detail.html?id=casablanca'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1559589689-577aabd1db4f?auto=format&fit=crop&w=800&q=80" alt="Casablanca">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Casablanca</h3>
+                        <p class="dest-desc">The modern economic capital. Famous for the colossal Hassan II Mosque built right over the waves.</p>
+                        <a href="destination-detail.html?id=casablanca" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Aït Benhaddou (size-md) -->
+                <div class="dest-card size-md reveal" onclick="window.location.href='destination-detail.html?id=ait-benhaddou'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=800&q=80" alt="Aït Benhaddou">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Aït Benhaddou</h3>
+                        <p class="dest-desc">UNESCO clay Kasbah castle. Movie-set location for Gladiator, Game of Thrones, and Lawrence of Arabia.</p>
+                        <a href="destination-detail.html?id=ait-benhaddou" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Merzouga (size-sm) -->
+                <div class="dest-card size-sm reveal reveal-delay-1" onclick="window.location.href='destination-detail.html?id=merzouga'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=800&q=80" alt="Merzouga">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Merzouga</h3>
+                        <p class="dest-desc">The gateway to the immense Erg Chebbi dunes. Unrivaled sunrises and Berber drum circles.</p>
+                        <a href="destination-detail.html?id=merzouga" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Ouarzazate (size-md) -->
+                <div class="dest-card size-md reveal reveal-delay-2" onclick="window.location.href='destination-detail.html?id=ouarzazate'">
+                    <img class="dest-img" src="https://images.unsplash.com/photo-1543157148-f68f2d47a188?auto=format&fit=crop&w=800&q=80" alt="Ouarzazate">
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <h3 class="dest-name">Ouarzazate</h3>
+                        <p class="dest-desc">The Hollywood of Morocco. Wide desert landscapes, filming studios, and grand Kasbah fortifications.</p>
+                        <a href="destination-detail.html?id=ouarzazate" class="dest-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       8. PROGRAMS SECTION (UPDATED WITH B2B / B2C TABS)
+       ========================================== -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Featured Travel Packages</span>
+                <h2>Browse Our Morocco Programs</h2>
+                <p>Whether you require wholesale pricing grids for catalog inclusion, or pre-planned private itineraries for your personal holiday, we have it covered.</p>
+            </div>
+
+            <!-- Tab Selection Controls -->
+            <div class="programs-tab-control reveal">
+                <button class="tab-btn tab-btn-b2b active" id="tabBtnB2B" onclick="switchProgramsTab('b2b')">
+                    <i class="fa-solid fa-briefcase"></i> For Groups & Agencies (B2B Wholesale)
+                </button>
+                <button class="tab-btn tab-btn-b2c" id="tabBtnB2C" onclick="switchProgramsTab('b2c')">
+                    <i class="fa-solid fa-compass"></i> For Individual Travelers (B2C Retail)
+                </button>
+            </div>
+
+            <!-- TAB 1: B2B Wholesale Programs -->
+            <div class="tab-pane active" id="paneB2B">
+                <!-- Program B2B 1 -->
+                <div class="program-card reveal">
+                    <a href="program-detail.html?id=imperial-cities-wholesale" class="prog-img-link">
+                        <div class="prog-img-wrapper">
+                            <span class="prog-duration">7 Days / 6 Nights</span>
+                            <img class="prog-img" src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80" alt="Imperial Cities Wholesale">
+                        </div>
+                    </a>
+                    <div class="prog-content">
+                        <h3 class="prog-title"><a href="program-detail.html?id=imperial-cities-wholesale">Imperial Cities Tour (Wholesale)</a></h3>
+                        <div class="prog-destinations">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>Marrakech • Fès • Rabat • Meknès • Casablanca</span>
+                        </div>
+                        <div class="prog-highlights">
+                            <h4>Program Highlights</h4>
+                            <div class="highlight-list">
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Guided Medina walks</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Hassan II Mosque visit</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Riad accommodation</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Roman ruins of Volubilis</div>
+                            </div>
+                        </div>
+                        <div class="prog-footer">
+                            <div class="prog-price">
+                                <span class="price-label">Net Agent Wholesale Rate</span>
+                                <div class="price-value">$790<span>/ person</span></div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="program-detail.html?id=imperial-cities-wholesale" class="btn btn-outline-dark" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                                <button class="btn btn-primary req-b2b-prog-btn" data-program-name="Imperial Cities Tour (7 Days)" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-file-signature"></i> Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program B2B 2 -->
+                <div class="program-card reveal reveal-delay-1">
+                    <a href="program-detail.html?id=sahara-adventure-wholesale" class="prog-img-link">
+                        <div class="prog-img-wrapper">
+                            <span class="prog-duration">5 Days / 4 Nights</span>
+                            <img class="prog-img" src="https://images.unsplash.com/photo-1509529711801-deac231925ac?auto=format&fit=crop&w=800&q=80" alt="Sahara Adventure Wholesale">
+                        </div>
+                    </a>
+                    <div class="prog-content">
+                        <h3 class="prog-title"><a href="program-detail.html?id=sahara-adventure-wholesale">Sahara & Desert Adventure</a></h3>
+                        <div class="prog-destinations">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>High Atlas • Aït Benhaddou • Dades Gorges • Merzouga</span>
+                        </div>
+                        <div class="prog-highlights">
+                            <h4>Program Highlights</h4>
+                            <div class="highlight-list">
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Sahara sunset camel trek</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Luxury desert glamping</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Film studio tours</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> 4x4 dune desert safari</div>
+                            </div>
+                        </div>
+                        <div class="prog-footer">
+                            <div class="prog-price">
+                                <span class="price-label">Net Agent Wholesale Rate</span>
+                                <div class="price-value">$590<span>/ person</span></div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="program-detail.html?id=sahara-adventure-wholesale" class="btn btn-outline-dark" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                                <button class="btn btn-primary req-b2b-prog-btn" data-program-name="Sahara & Desert Adventure (5 Days)" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-file-signature"></i> Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program B2B 3 -->
+                <div class="program-card reveal">
+                    <a href="program-detail.html?id=complete-morocco-wholesale" class="prog-img-link">
+                        <div class="prog-img-wrapper">
+                            <span class="prog-duration">14 Days / 13 Nights</span>
+                            <img class="prog-img" src="https://images.unsplash.com/photo-1533655147389-4061ee7f9cf0?auto=format&fit=crop&w=800&q=80" alt="Grand Tour Wholesale">
+                        </div>
+                    </a>
+                    <div class="prog-content">
+                        <h3 class="prog-title"><a href="program-detail.html?id=complete-morocco-wholesale">Complete Morocco Grand Tour</a></h3>
+                        <div class="prog-destinations">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>All major sights: North, Imperial, South & Atlantic Coast</span>
+                        </div>
+                        <div class="prog-highlights">
+                            <h4>Program Highlights</h4>
+                            <div class="highlight-list">
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Blue alleys of Chefchaouen</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Sahara glamping & camel tour</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Guided tours of imperial sites</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Atlantic seaside relaxation</div>
+                            </div>
+                        </div>
+                        <div class="prog-footer">
+                            <div class="prog-price">
+                                <span class="price-label">Net Agent Wholesale Rate</span>
+                                <div class="price-value">$1,490<span>/ person</span></div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="program-detail.html?id=complete-morocco-wholesale" class="btn btn-outline-dark" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                                <button class="btn btn-primary req-b2b-prog-btn" data-program-name="Complete Morocco Grand Tour (14 Days)" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-file-signature"></i> Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program B2B 4 -->
+                <div class="program-card reveal reveal-delay-1">
+                    <a href="program-detail.html?id=coastal-atlantic-wholesale" class="prog-img-link">
+                        <div class="prog-img-wrapper">
+                            <span class="prog-duration">6 Days / 5 Nights</span>
+                            <img class="prog-img" src="https://images.unsplash.com/photo-1517031388566-a36c84144415?auto=format&fit=crop&w=800&q=80" alt="Coastal escape wholesale">
+                        </div>
+                    </a>
+                    <div class="prog-content">
+                        <h3 class="prog-title"><a href="program-detail.html?id=coastal-atlantic-wholesale">Coastal & Atlantic Escape</a></h3>
+                        <div class="prog-destinations">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>Casablanca • El Jadida • Essaouira • Marrakech</span>
+                        </div>
+                        <div class="prog-highlights">
+                            <h4>Program Highlights</h4>
+                            <div class="highlight-list">
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Fresh seafood ports</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Portuguese fortress walks</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Windsurfing / beach stays</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Argan oil co-operative visit</div>
+                            </div>
+                        </div>
+                        <div class="prog-footer">
+                            <div class="prog-price">
+                                <span class="price-label">Net Agent Wholesale Rate</span>
+                                <div class="price-value">$650<span>/ person</span></div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="program-detail.html?id=coastal-atlantic-wholesale" class="btn btn-outline-dark" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                                <button class="btn btn-primary req-b2b-prog-btn" data-program-name="Coastal & Atlantic Tour (6 Days)" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-file-signature"></i> Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: B2C Retail Tourist Packages (NEW) -->
+            <div class="tab-pane" id="paneB2C">
+                <!-- Program B2C 1: Private Riad & Sahara -->
+                <div class="program-card b2c-card">
+                    <a href="program-detail.html?id=private-riad-sahara-retail" class="prog-img-link">
+                        <div class="prog-img-wrapper">
+                            <span class="prog-duration">8 Days / 7 Nights</span>
+                            <img class="prog-img" src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80" alt="Private Luxury Riad">
+                        </div>
+                    </a>
+                    <div class="prog-content">
+                        <h3 class="prog-title"><a href="program-detail.html?id=private-riad-sahara-retail">Premium Private Riad & Sahara Experience</a></h3>
+                        <div class="prog-destinations">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>Marrakech • High Atlas • Merzouga Dunes • Fès Medinas</span>
+                        </div>
+                        <div class="prog-highlights">
+                            <h4>Tour Inclusions</h4>
+                            <div class="highlight-list">
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Private driver & vehicle</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Luxury boutique Riads</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Private camel sunset ride</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Local expert historic guides</div>
+                            </div>
+                        </div>
+                        <div class="prog-footer">
+                            <div class="prog-price">
+                                <span class="price-label">Retail starting price</span>
+                                <div class="price-value">$1,290<span>/ person</span></div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="program-detail.html?id=private-riad-sahara-retail" class="btn btn-outline-dark" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                                <button class="btn btn-accent req-b2c-prog-btn" data-program-name="Marrakech" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-calendar-check"></i> Inquire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program B2C 2: Sahara Join a Group -->
+                <div class="program-card b2c-card">
+                    <a href="program-detail.html?id=sahara-group-retail" class="prog-img-link">
+                        <div class="prog-img-wrapper">
+                            <span class="prog-duration">4 Days / 3 Nights</span>
+                            <img class="prog-img" src="https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?auto=format&fit=crop&w=800&q=80" alt="Join a Group Sahara">
+                        </div>
+                    </a>
+                    <div class="prog-content">
+                        <h3 class="prog-title"><a href="program-detail.html?id=sahara-group-retail">Sahara Desert Join-a-Group Tour</a></h3>
+                        <div class="prog-destinations">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>Marrakech • Aït Benhaddou • Merzouga Dunes • Ouarzazate</span>
+                        </div>
+                        <div class="prog-highlights">
+                            <h4>Tour Inclusions</h4>
+                            <div class="highlight-list">
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Fixed date shared transit</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Standard desert camp stays</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Social camp fires & drumming</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Great option for solo travelers</div>
+                            </div>
+                        </div>
+                        <div class="prog-footer">
+                            <div class="prog-price">
+                                <span class="price-label">Retail starting price</span>
+                                <div class="price-value">$390<span>/ person</span></div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="program-detail.html?id=sahara-group-retail" class="btn btn-outline-dark" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                                <button class="btn btn-accent req-b2c-prog-btn" data-program-name="Sahara" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-calendar-check"></i> Inquire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program B2C 3: Bespoke Solo Odyssey -->
+                <div class="program-card b2c-card">
+                    <a href="program-detail.html?id=bespoke-solo-retail" class="prog-img-link">
+                        <div class="prog-img-wrapper">
+                            <span class="prog-duration">10 Days / 9 Nights</span>
+                            <img class="prog-img" src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" alt="Bespoke Solo Tour">
+                        </div>
+                    </a>
+                    <div class="prog-content">
+                        <h3 class="prog-title"><a href="program-detail.html?id=bespoke-solo-retail">Bespoke Morocco Solo Odyssey</a></h3>
+                        <div class="prog-destinations">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>Tangier • Chefchaouen • Fès • Sahara Dunes • Essaouira</span>
+                        </div>
+                        <div class="prog-highlights">
+                            <h4>Tour Inclusions</h4>
+                            <div class="highlight-list">
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> 100% custom itinerary design</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> High-speed train bookings</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> Cooking classes in medinas</div>
+                                <div class="highlight-item"><i class="fa-solid fa-check"></i> 24/7 emergency local line</div>
+                            </div>
+                        </div>
+                        <div class="prog-footer">
+                            <div class="prog-price">
+                                <span class="price-label">Retail starting price</span>
+                                <div class="price-value">$1,750<span>/ person</span></div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <a href="program-detail.html?id=bespoke-solo-retail" class="btn btn-outline-dark" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-circle-info"></i> Details</a>
+                                <button class="btn btn-accent req-b2c-prog-btn" data-program-name="Full Morocco Tour" style="padding: 0.6rem 1rem; font-size: 0.8rem;"><i class="fa-solid fa-calendar-check"></i> Inquire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       6. HOW IT WORKS SECTION (B2B GROUND WORK)
+       ========================================== -->
+    <section class="how-it-works" id="about-us">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Seamless Collaboration</span>
+                <h2>How Our Partnership Works</h2>
+                <p>We value simplicity and operational excellence. Here is our straightforward onboarding and booking process for global agencies.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-step reveal">
+                    <div class="step-number">01</div>
+                    <h3>Submit Request</h3>
+                    <p>Fill out our short B2B partnership form outlining your agency profile and expected traveler volume.</p>
+                </div>
+                
+                <div class="timeline-step reveal reveal-delay-1">
+                    <div class="step-number">02</div>
+                    <h3>B2B Portal Access</h3>
+                    <p>Our partnership director reviews your application and contacts you within 48 hours with B2B rates.</p>
+                </div>
+                
+                <div class="timeline-step reveal reveal-delay-2">
+                    <div class="step-number">03</div>
+                    <h3>Customize Packages</h3>
+                    <p>Whitelabel our programs or collaborate with our travel specialists to build unique tailor-made programs.</p>
+                </div>
+                
+                <div class="timeline-step reveal reveal-delay-3">
+                    <div class="step-number">04</div>
+                    <h3>Ground Execution</h3>
+                    <p>Your clients arrive. We handle everything locally—hotels, VIP transport, guides, and 24/7 support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       7. WHY CHOOSE US
+       ========================================== -->
+    <section class="why-partner" id="why-partner">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Your Local Ground Experts</span>
+                <h2>Why Choose Us as Your Morocco Partner?</h2>
+                <p>We are a fully licensed Moroccan DMC offering reliable logistics, deep local connections, and standard whitelabel service delivery.</p>
+            </div>
+            
+            <div class="partner-grid">
+                <div class="partner-card reveal">
+                    <div class="partner-icon-box"><i class="fa-solid fa-medal"></i></div>
+                    <h3>10+ Years of Experience</h3>
+                    <p>Deep expertise in designing, pricing, and operating successful, culturally rich travels across Morocco.</p>
+                </div>
+
+                <div class="partner-card reveal reveal-delay-1">
+                    <div class="partner-icon-box"><i class="fa-solid fa-file-shield"></i></div>
+                    <h3>Fully Licensed & Insured</h3>
+                    <p>A legally registered Moroccan travel operator, complying with strict liability protection standards.</p>
+                </div>
+
+                <div class="partner-card reveal reveal-delay-2">
+                    <div class="partner-icon-box"><i class="fa-solid fa-headset"></i></div>
+                    <h3>24/7 Local Concierge</h3>
+                    <p>A dedicated operations emergency team available at any hour to support your clients while on the ground.</p>
+                </div>
+
+                <div class="partner-card reveal">
+                    <div class="partner-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Bespoke Customization</h3>
+                    <p>No cookie-cutter trips. We tailor accommodation tiers, activities, and transport to fit your clientele.</p>
+                </div>
+
+                <div class="partner-card reveal reveal-delay-1">
+                    <div class="partner-icon-box"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3>Competitive Net Rates</h3>
+                    <p>Excellent contracted rates with premium hotels, desert camps, and transport partners to secure your agency margins.</p>
+                </div>
+
+                <div class="partner-card reveal reveal-delay-2">
+                    <div class="partner-icon-box"><i class="fa-solid fa-van-shuttle"></i></div>
+                    <h3>Seamless Logistics</h3>
+                    <p>Modern luxury fleet of private vehicles, veteran drivers, and expert multilingual certified local guides.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       8. TESTIMONIALS SECTION
+       ========================================== -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Trusted Globally</span>
+                <h2>What Our Travel Partners & Guests Say</h2>
+                <p>We are the trusted operator behind some of the world's most successful boutique travel brands and individual explorers.</p>
+            </div>
+            
+            <div class="testimonial-slider-container reveal">
+                <div class="slider-arrow slider-arrow-prev" id="slidePrev"><i class="fa-solid fa-chevron-left"></i></div>
+                <div class="slider-arrow slider-arrow-next" id="slideNext"><i class="fa-solid fa-chevron-right"></i></div>
+                
+                <div class="testimonial-wrapper">
+                    <div class="testimonial-slides" id="testimonialSlides">
+                        <!-- Slide 1 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="testimonial-quote">
+                                "Jawaz Travel has completely transformed our Morocco offerings. Their attention to detail, gorgeous custom desert camps, and highly knowledgeable guides have left our travelers in awe. Our bookings have increased by 40% year-on-year."
+                            </div>
+                            <div class="testimonial-author">
+                                <span class="author-name">Clara Mendéz</span>
+                                <span class="author-agency">
+                                    <img src="https://flagcdn.com/w20/es.png" class="author-flag" alt="Spain Flag">
+                                    Mendéz Luxury Voyages, Madrid
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="testimonial-quote">
+                                "Our honeymoon in Morocco was an absolute fairy tale. Our private driver was incredibly warm, the boutique riads were breathtaking, and sleeping under the stars in Merzouga was unforgettable. Highly recommend their private custom tours!"
+                            </div>
+                            <div class="testimonial-author">
+                                <span class="author-name">David & Sarah Higgins</span>
+                                <span class="author-agency">
+                                    <img src="https://flagcdn.com/w20/us.png" class="author-flag" alt="USA Flag">
+                                    Individual Travelers, New York
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="testimonial-quote">
+                                "Operating tours from thousands of miles away requires total trust. Working with this team, we feel entirely secure. Their 24/7 on-ground assistance is incredibly responsive, resolving client requests instantly. An exceptional DMC."
+                            </div>
+                            <div class="testimonial-author">
+                                <span class="author-name">James Sterling</span>
+                                <span class="author-agency">
+                                    <img src="https://flagcdn.com/w20/gb.png" class="author-flag" alt="UK Flag">
+                                    Sterling & Co. Travel, London
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       9. INDIVIDUAL TRAVELER INQUIRY FORM (NEW B2C SECTION)
+       ========================================== -->
+    <section class="traveler-form-section" id="traveler-inquiry">
+        <div class="container">
+            <div class="section-header b2c-header reveal">
+                <span class="section-tag">Craft Your Personal Holiday</span>
+                <h2>Plan Your Dream Morocco Trip</h2>
+                <p>Complete the custom travel inquiry below. Our destination specialists will design a draft day-by-day itinerary and price quote for you within 24 hours.</p>
+            </div>
+
+            <div class="form-card form-card-accent reveal">
+                <form id="travelerInquiryForm" novalidate>
+                    <div class="form-grid">
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelerName">Full Name <span>*</span></label>
+                            <input type="text" id="travelerName" class="form-control" placeholder="e.g. Sarah Connor" required>
+                            <span class="form-error-msg">Please enter your full name</span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelerEmail">Email Address <span>*</span></label>
+                            <input type="email" id="travelerEmail" class="form-control" placeholder="e.g. sarah@example.com" required>
+                            <span class="form-error-msg">Please enter a valid email address</span>
+                        </div>
+
+                        <!-- Phone / WhatsApp -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelerPhone">Phone / WhatsApp <span>*</span></label>
+                            <input type="tel" id="travelerPhone" class="form-control" placeholder="e.g. +1 555-0143" required>
+                            <span class="form-error-msg">Please enter your phone/WhatsApp number</span>
+                        </div>
+
+                        <!-- Nationality / Country -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelerNationality">Nationality / Country <span>*</span></label>
+                            <input type="text" id="travelerNationality" class="form-control" placeholder="e.g. Canadian" required>
+                            <span class="form-error-msg">Please enter your nationality</span>
+                        </div>
+
+                        <!-- Arrival Date -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelerArrival">Expected Arrival Date <span>*</span></label>
+                            <input type="date" id="travelerArrival" class="form-control" required>
+                            <span class="form-error-msg" id="arrivalError">Please select a valid future date</span>
+                        </div>
+
+                        <!-- Departure Date -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelerDeparture">Expected Departure Date <span>*</span></label>
+                            <input type="date" id="travelerDeparture" class="form-control" required>
+                            <span class="form-error-msg" id="departureError">Departure date must be after arrival date</span>
+                        </div>
+
+                        <!-- Number of Travelers -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelerCount">Number of Travelers <span>*</span></label>
+                            <input type="number" id="travelerCount" class="form-control" min="1" placeholder="e.g. 2" required>
+                            <span class="form-error-msg">Please enter at least 1 traveler</span>
+                        </div>
+
+                        <!-- Travel Style Dropdown -->
+                        <div class="form-group">
+                            <label class="form-label" for="travelStyle">Preferred Travel Style <span>*</span></label>
+                            <select id="travelStyle" class="form-control form-control-select" required>
+                                <option value="" disabled selected>Select accommodation / style tier...</option>
+                                <option value="Budget Backpacker">Budget Backpacker (Hostels & Local transit)</option>
+                                <option value="Mid-range Comfort">Mid-range Comfort (3-4★ Boutique Riads & private van)</option>
+                                <option value="Luxury Experience">Luxury Experience (5★ Premium Riads & customized VIP transport)</option>
+                            </select>
+                            <span class="form-error-msg">Please select a travel style</span>
+                        </div>
+
+                        <!-- Checkboxes for Interested Destinations -->
+                        <div class="form-group col-span-2">
+                            <span class="checkbox-label-header">Destinations You Wish to Explore</span>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="travelerDestinations" value="Marrakech">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Marrakech (Medinas & Gardens)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="travelerDestinations" value="Fès">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Fès (Medieval Spiritual Center)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="travelerDestinations" value="Chefchaouen">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Chefchaouen (The Blue Town)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="travelerDestinations" value="Sahara">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Sahara Desert (Merzouga Dunes glamping)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="travelerDestinations" value="Essaouira">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Essaouira (Atlantic Seaside Fortress)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="travelerDestinations" value="Full Morocco Tour">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Full Morocco Tour (Comprehensive Grand Tour)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="travelerDestinations" value="Other">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Other Places (Add in comments below)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Special Requests / Comments -->
+                        <div class="form-group col-span-2">
+                            <label class="form-label" for="travelerMessage">Special Requests, Dietary Needs, or Questions</label>
+                            <textarea id="travelerMessage" class="form-control" rows="5" placeholder="Share anything that will help us customize your itinerary (e.g. celebration milestones, dietary restrictions, preferred walking pace)."></textarea>
+                        </div>
+
+                        <!-- Referral Dropdown -->
+                        <div class="form-group col-span-2">
+                            <label class="form-label" for="travelerReferral">How Did You Hear About Us? <span>*</span></label>
+                            <select id="travelerReferral" class="form-control form-control-select" required>
+                                <option value="" disabled selected>Select referral source...</option>
+                                <option value="Google Search">Google Search</option>
+                                <option value="Social Media">Social Media (Instagram/Facebook/TikTok)</option>
+                                <option value="Word of Mouth">Word of Mouth / Recommendation</option>
+                                <option value="Travel Agency Referral">From an International Travel Agent</option>
+                                <option value="Other">Other Source</option>
+                            </select>
+                            <span class="form-error-msg">Please select an option</span>
+                        </div>
+                    </div>
+
+                    <div class="form-submit-wrapper">
+                        <button type="submit" class="btn btn-accent"><i class="fa-solid fa-paper-plane"></i> Send My Travel Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       10. PARTNERSHIP REQUEST FORM (B2B SECTION)
+       ========================================== -->
+    <section class="partnership-form" id="partnership-form">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Grow Together</span>
+                <h2>Start Your B2B Agency Partnership Today</h2>
+                <p>Register as a certified travel partner. Complete the application below to receive our confidential wholesale agent price catalog and customized whitelabel program rates.</p>
+            </div>
+            
+            <div class="form-card form-card-primary reveal">
+                <form id="partnerRequestForm" novalidate>
+                    <div class="form-grid">
+                        <!-- Agency Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="agencyName">Agency Name <span>*</span></label>
+                            <input type="text" id="agencyName" class="form-control" placeholder="e.g. Atlas Journeys LLC" required>
+                            <span class="form-error-msg">Please enter your agency name</span>
+                        </div>
+                        
+                        <!-- Contact Person -->
+                        <div class="form-group">
+                            <label class="form-label" for="contactName">Contact Person Name <span>*</span></label>
+                            <input type="text" id="contactName" class="form-control" placeholder="e.g. John Doe" required>
+                            <span class="form-error-msg">Please enter a contact person's name</span>
+                        </div>
+                        
+                        <!-- Email Address -->
+                        <div class="form-group">
+                            <label class="form-label" for="agencyEmail">Business Email <span>*</span></label>
+                            <input type="email" id="agencyEmail" class="form-control" placeholder="e.g. partner@agency.com" required>
+                            <span class="form-error-msg">Please enter a valid business email address</span>
+                        </div>
+                        
+                        <!-- Phone / WhatsApp -->
+                        <div class="form-group">
+                            <label class="form-label" for="agencyPhone">Phone / WhatsApp <span>*</span></label>
+                            <input type="tel" id="agencyPhone" class="form-control" placeholder="e.g. +1 555-0199" required>
+                            <span class="form-error-msg">Please enter your WhatsApp/phone number</span>
+                        </div>
+                        
+                        <!-- Country -->
+                        <div class="form-group">
+                            <label class="form-label" for="agencyCountry">Country <span>*</span></label>
+                            <input type="text" id="agencyCountry" class="form-control" placeholder="e.g. United States" required>
+                            <span class="form-error-msg">Please enter your country</span>
+                        </div>
+                        
+                        <!-- Website -->
+                        <div class="form-group">
+                            <label class="form-label" for="agencyWebsite">Website (Optional)</label>
+                            <input type="url" id="agencyWebsite" class="form-control" placeholder="e.g. https://www.agency.com">
+                            <span class="form-error-msg">Please enter a valid website URL</span>
+                        </div>
+                        
+                        <!-- Volume Dropdown -->
+                        <div class="form-group col-span-2">
+                            <label class="form-label" for="touristVolume">Expected Travelers Per Year <span>*</span></label>
+                            <select id="touristVolume" class="form-control form-control-select" required>
+                                <option value="" disabled selected>Select expected passenger count...</option>
+                                <option value="1-20">1 - 20 travelers per year</option>
+                                <option value="21-50">21 - 50 travelers per year</option>
+                                <option value="51-150">51 - 150 travelers per year</option>
+                                <option value="150+">150+ travelers per year</option>
+                            </select>
+                            <span class="form-error-msg">Please select an option</span>
+                        </div>
+                        
+                        <!-- Checkboxes for interested programs -->
+                        <div class="form-group col-span-2">
+                            <span class="checkbox-label-header">Interested Wholesaler Programs</span>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item" id="chkLabelImperial">
+                                    <input type="checkbox" name="interestedProgs" value="Imperial Cities Tour">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Imperial Cities Tour (7 Days)</span>
+                                </label>
+                                <label class="checkbox-item" id="chkLabelSahara">
+                                    <input type="checkbox" name="interestedProgs" value="Sahara Adventure">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Sahara & Desert Adventure (5 Days)</span>
+                                </label>
+                                <label class="checkbox-item" id="chkLabelGrand">
+                                    <input type="checkbox" name="interestedProgs" value="Grand Morocco Tour">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Complete Morocco Grand Tour (14 Days)</span>
+                                </label>
+                                <label class="checkbox-item" id="chkLabelCoastal">
+                                    <input type="checkbox" name="interestedProgs" value="Coastal Tour">
+                                    <span class="custom-checkbox"><i class="fa-solid fa-check"></i></span>
+                                    <span>Coastal & Atlantic Tour (6 Days)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Special Messages -->
+                        <div class="form-group col-span-2">
+                            <label class="form-label" for="agencyMessage">Custom Message & Ground Service Requirements</label>
+                            <textarea id="agencyMessage" class="form-control" rows="5" placeholder="Share details about your agency's typical traveler profile, whitelabel customized packaging requirements, or any specific questions you have."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-submit-wrapper">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Partnership Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       10. FOOTER SECTION (UPDATED DUAL CTA LINKS)
+       ========================================== -->
+    <footer id="contact">
+        <div class="container">
+            <!-- Dual Audience CTAs Column blocks in footer -->
+            <div class="footer-dual-ctas">
+                <div class="footer-cta-box box-b2b">
+                    <h3>Are you a Travel Agency?</h3>
+                    <p>Partner with a fully licensed, highly rated local operator. Whitelabel itineraries, competitive margins, and emergency concierge support.</p>
+                    <a href="#partnership-form" class="footer-cta-link">Partner with us <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                <div class="footer-cta-box box-b2c">
+                    <h3>Planning a trip?</h3>
+                    <p>Let our destination experts build your tailor-made Moroccan dream escape. Direct, local rates, private drivers, and custom stays.</p>
+                    <a href="#traveler-inquiry" class="footer-cta-link">Contact us & get a quote <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-grid">
+                <!-- Branding Col -->
+                <div class="footer-col">
+                    <a href="#home" class="logo footer-logo">
+                        <img src="img/logo..png" alt="Jawaz Travel Logo" class="logo-img">
+                        <div class="logo-text">JAWAZ<span>TRAVEL</span></div>
+                    </a>
+                    <p class="footer-desc">
+                        Professional Moroccan travel company and Destination Management Company (DMC), providing luxury ground logistics and authentic holidays.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#why-partner">B2B Agencies</a>
+                        <a href="#travelers-style">Individual Travelers</a>
+                        <a href="#destinations">Destinations</a>
+                        <a href="#programs">Travel Programs</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Destinations Column -->
+                <div class="footer-col">
+                    <h4>Top Destinations</h4>
+                    <div class="footer-links">
+                        <a href="destination-detail.html?id=marrakech">Marrakech Medinas</a>
+                        <a href="destination-detail.html?id=fes">Fès Historic Alleyways</a>
+                        <a href="destination-detail.html?id=chefchaouen">Chefchaouen Blue city</a>
+                        <a href="destination-detail.html?id=sahara-desert">Sahara Desert Dunes</a>
+                        <a href="destination-detail.html?id=essaouira">Essaouira Seaside</a>
+                        <a href="destination-detail.html?id=ait-benhaddou">Aït Benhaddou Kasbah</a>
+                    </div>
+                </div>
+
+                <!-- Contact details -->
+                <div class="footer-col">
+                    <h4>Headquarters Office</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>45 Rue de la Liberté, Guéliz,<br>Marrakech 40000, Morocco</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <span><a href="tel:+212524458900">+212 524 458 900</a></span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span><a href="mailto:partnerships@jawaztravel.com">partnerships@jawaztravel.com</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright line -->
+            <div class="footer-bottom">
+                <div>&copy; 2026 Jawaz Touriste & Travel. All rights reserved. Registered License N&deg; 489/T-24. &bull; <a href="#" id="replayIntroLink" style="text-decoration: underline; color: rgba(253, 246, 236, 0.65);">Replay Cinematic Intro</a></div>
+                <div>
+                    <a href="#">Cooperation Terms</a> &bull; 
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- ==========================================
+       11. SUCCESS MODAL DIALOG (DYNAMICALLY ADAPTED)
+       ========================================== -->
+    <div class="modal-overlay" id="successModalOverlay">
+        <div class="success-modal">
+            <div class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></div>
+            <div class="success-icon-wrapper" id="modalIconBox">
+                <i class="fa-solid fa-handshake" id="modalIcon"></i>
+            </div>
+            <h3 id="modalTitle">Thank You!</h3>
+            <p id="modalBody">Your partnership request has been submitted successfully. Our partnerships director will review your agency details and email you a customized wholesaler catalog within 48 hours.</p>
+            <button class="btn btn-accent" id="modalOkBtn">Explore Our Programs</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       12. FLOATING STICKY WHATSAPP & BACK TO TOP
+       ========================================== */ -->
+    <div class="float-actions">
+        <a href="https://wa.me/212661000000?text=Hello,%20we%20are%20interested%20in%20traveling%20to%20Morocco%20with%20Jawaz%20Travel." 
+           target="_blank" 
+           class="whatsapp-btn" 
+           id="whatsappBtn"
+           aria-label="Contact B2B WhatsApp Support">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="whatsapp-pulse"></span>
+            <span class="whatsapp-tooltip">Morocco WhatsApp Support</span>
+        </a>
+        
+        <div class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       13. INTERACTIVE JAVASCRIPT LAYER
+       ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* ==========================================
+               0. CINEMATIC INTRO SPLASH CONTROLLER
+               ========================================== */
+            const introOverlay = document.getElementById('introOverlay');
+            const introVideo = document.getElementById('introVideo');
+            const introSlideshow = document.getElementById('introSlideshow');
+            const skipIntroBtn = document.getElementById('skipIntroBtn');
+            const introSoundBtn = document.getElementById('introSoundBtn');
+            const progressBar = document.getElementById('introProgressBar');
+            const replayIntroLink = document.getElementById('replayIntroLink');
+
+            let isMobileDevice = false;
+            let progressInterval;
+            let introAudio = null;
+            let isMuted = true;
+            let introDuration = 15; // default 15s slideshow fallback
+
+            // 1. Mobile Detection Filter (using screen width to prevent touch-screen laptops from being detected as mobile)
+            if (window.innerWidth <= 768) {
+                isMobileDevice = true;
+            }
+
+            // 2. LocalStorage Orchestrator Check
+            if (!localStorage.getItem('introPlayed')) {
+                showIntro();
+            } else {
+                skipIntroInstant();
+            }
+
+            function showIntro() {
+                document.body.classList.add('intro-active');
+                introOverlay.style.display = 'flex';
+                introOverlay.style.opacity = '1';
+
+                // Initialize Audio Ambient loop
+                // Premium traditional Moroccan acoustic loop loop
+                introAudio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3');
+                introAudio.loop = true;
+                introAudio.volume = 0.5;
+
+                // Try playing the video on all screen sizes/devices
+                let videoStarted = false;
+
+                const fallbackTimeout = setTimeout(() => {
+                    if (!videoStarted) {
+                        console.warn("Video failed to play within 15s. Switching to slideshow fallback.");
+                        switchToSlideshowFallback();
+                    }
+                }, 15000);
+
+                introVideo.addEventListener('playing', () => {
+                    videoStarted = true;
+                    clearTimeout(fallbackTimeout);
+                });
+
+                introVideo.addEventListener('error', (e) => {
+                    console.error("Video player error event triggered:", e);
+                    clearTimeout(fallbackTimeout);
+                    switchToSlideshowFallback();
+                });
+
+                // play video
+                introVideo.play().catch(err => {
+                    console.log("Autoplay blocked or video missing, falling back to slideshow fallback.", err);
+                    clearTimeout(fallbackTimeout);
+                    switchToSlideshowFallback();
+                });
+
+                // Update golden sand progress bar on video playback
+                introVideo.addEventListener('timeupdate', () => {
+                    if (introVideo.duration) {
+                        const pct = (introVideo.currentTime / introVideo.duration) * 100;
+                        progressBar.style.width = `${pct}%`;
+                    }
+                });
+
+                // Auto-fadeout when video ends
+                introVideo.addEventListener('ended', () => {
+                    fadeOutIntro();
+                });
+
+                function switchToSlideshowFallback() {
+                    if (introVideo && introVideo.parentNode) introVideo.remove();
+                    introSlideshow.style.display = 'block';
+                    runMobileSlideshow();
+                }
+
+                // Handle Ambient Sound unmute toggle click
+                introSoundBtn.addEventListener('click', () => {
+                    if (isMuted) {
+                        isMuted = false;
+                        introSoundBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                        
+                        // Check if video is playing in the DOM, if so unmute it, otherwise play audio track
+                        if (introVideo && introVideo.parentNode) {
+                            introVideo.muted = false;
+                        } else {
+                            introAudio.play().catch(e => console.log("Audio play blocked", e));
+                        }
+                    } else {
+                        isMuted = true;
+                        introSoundBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                        
+                        if (introVideo && introVideo.parentNode) {
+                            introVideo.muted = true;
+                        }
+                        introAudio.pause();
+                    }
+                });
+
+                // Skip Intro Button click
+                skipIntroBtn.addEventListener('click', () => {
+                    fadeOutIntro();
+                });
+            }
+
+            function runMobileSlideshow() {
+                let elapsed = 0;
+                const intervalStep = 100; // 100ms updates
+                const totalMs = introDuration * 1000;
+
+                progressInterval = setInterval(() => {
+                    elapsed += intervalStep;
+                    const pct = (elapsed / totalMs) * 100;
+                    progressBar.style.width = `${pct}%`;
+
+                    if (elapsed >= totalMs) {
+                        clearInterval(progressInterval);
+                        fadeOutIntro();
+                    }
+                }, intervalStep);
+            }
+
+            function fadeOutIntro() {
+                // Fade out audio volume gradually if active
+                if (introAudio && !isMuted) {
+                    let vol = introAudio.volume;
+                    const audioFade = setInterval(() => {
+                        if (vol > 0.05) {
+                            vol -= 0.05;
+                            introAudio.volume = Math.max(0, vol);
+                        } else {
+                            clearInterval(audioFade);
+                            introAudio.pause();
+                        }
+                    }, 50);
+                }
+
+                if (introVideo) {
+                    introVideo.pause();
+                }
+
+                clearInterval(progressInterval);
+
+                // Fade out overlay element and fade in main content
+                introOverlay.style.opacity = '0';
+                const mainContent = document.getElementById('mainContent');
+                if (mainContent) {
+                    mainContent.classList.add('visible');
+                }
+
+                setTimeout(() => {
+                    introOverlay.style.display = 'none';
+                    document.body.classList.remove('intro-active');
+                    document.body.style.overflow = 'auto'; // unlock body scroll
+                    localStorage.setItem('introPlayed', 'true');
+                    
+                    // Trigger scroll-reveals on visible viewport elements immediately
+                    activeNavMenu();
+                    revealElements.forEach(elem => {
+                        // Check if in viewport
+                        const rect = elem.getBoundingClientRect();
+                        if (rect.top < window.innerHeight) {
+                            elem.classList.add('visible');
+                        }
+                    });
+                }, 800);
+            }
+
+            function skipIntroInstant() {
+                introOverlay.style.display = 'none';
+                document.body.classList.remove('intro-active');
+                document.body.style.overflow = 'auto';
+                const mainContent = document.getElementById('mainContent');
+                if (mainContent) {
+                    mainContent.classList.add('visible');
+                }
+            }
+
+            // Hook replay link in footer
+            if (replayIntroLink) {
+                replayIntroLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('introPlayed');
+                    window.location.reload();
+                });
+            }
+
+            /* ==========================================
+               A. MOBILE HAMBURGER MENU
+               ========================================== */
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            /* ==========================================
+               B. STICKY GLASS HEADER ON SCROLL
+               ========================================== */
+            const header = document.getElementById('header');
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            /* ==========================================
+               C. DYNAMIC SCROLL ACTIVE NAVIGATION LINKS
+               ========================================== */
+            const sections = document.querySelectorAll('section');
+            
+            function activeNavMenu() {
+                let scrollPos = window.scrollY + 150; // offset for sticky navbar
+
+                sections.forEach(section => {
+                    const sectionId = section.getAttribute('id');
+                    if (!sectionId) return;
+
+                    if (scrollPos >= section.offsetTop && scrollPos < (section.offsetTop + section.offsetHeight)) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+            window.addEventListener('scroll', activeNavMenu);
+
+            /* ==========================================
+               D. HERO BG PARALLAX EFFECT
+               ========================================== */
+            const heroBg = document.getElementById('heroBg');
+            window.addEventListener('scroll', () => {
+                let scrollOffset = window.scrollY;
+                heroBg.style.transform = `translateY(${scrollOffset * 0.35}px)`;
+            });
+
+            /* ==========================================
+               E. SCROLL-REVEAL ON SCROLL (INTERSECTION OBSERVER)
+               ========================================== */
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.05,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            revealElements.forEach(elem => {
+                revealObserver.observe(elem);
+            });
+
+            /* ==========================================
+               F. TESTIMONIAL SLIDER IMPLEMENTATION
+               ========================================== */
+            const slides = document.getElementById('testimonialSlides');
+            const slideItems = document.querySelectorAll('.testimonial-slide');
+            const dotContainer = document.getElementById('sliderDots');
+            const prevBtn = document.getElementById('slidePrev');
+            const nextBtn = document.getElementById('slideNext');
+            
+            let currentIndex = 0;
+            const totalSlides = slideItems.length;
+            let slideInterval;
+
+            // Generate Slider Dot Nav links
+            slideItems.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.classList.add('slider-dot');
+                if (idx === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    goToSlide(idx);
+                    resetInterval();
+                });
+                dotContainer.appendChild(dot);
+            });
+
+            const dots = document.querySelectorAll('.slider-dot');
+
+            function updateSliderUI() {
+                slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach((dot, idx) => {
+                    if (idx === currentIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            function goToSlide(idx) {
+                currentIndex = idx;
+                updateSliderUI();
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateSliderUI();
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateSliderUI();
+            }
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetInterval();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetInterval();
+            });
+
+            function startInterval() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            function resetInterval() {
+                clearInterval(slideInterval);
+                startInterval();
+            }
+
+            startInterval();
+
+            /* ==========================================
+               G. PROGRAMS TAB SWITCHING CONTROLLER (NEW B2B/B2C)
+               ========================================== */
+            window.switchProgramsTab = function(tabType) {
+                const tabB2B = document.getElementById('tabBtnB2B');
+                const tabB2C = document.getElementById('tabBtnB2C');
+                const paneB2B = document.getElementById('paneB2B');
+                const paneB2C = document.getElementById('paneB2C');
+
+                if (tabType === 'b2b') {
+                    // Update buttons
+                    tabB2B.classList.add('active');
+                    tabB2C.classList.remove('active');
+                    
+                    // Fade out B2C pane first
+                    paneB2C.style.opacity = '0';
+                    paneB2C.style.transform = 'translateY(15px)';
+                    setTimeout(() => {
+                        paneB2C.classList.remove('active');
+                        paneB2B.classList.add('active');
+                        // Trigger reflow for fade in
+                        void paneB2B.offsetWidth;
+                        paneB2B.style.opacity = '1';
+                        paneB2B.style.transform = 'translateY(0)';
+                    }, 300);
+
+                } else {
+                    // Update buttons
+                    tabB2C.classList.add('active');
+                    tabB2B.classList.remove('active');
+
+                    // Fade out B2B pane
+                    paneB2B.style.opacity = '0';
+                    paneB2B.style.transform = 'translateY(15px)';
+                    setTimeout(() => {
+                        paneB2B.classList.remove('active');
+                        paneB2C.classList.add('active');
+                        // Trigger reflow for fade in
+                        void paneB2C.offsetWidth;
+                        paneB2C.style.opacity = '1';
+                        paneB2C.style.transform = 'translateY(0)';
+                    }, 300);
+                }
+            };
+
+            /* ==========================================
+               H. B2C SERVICE QUOTE TRIGGERS (NEW LINKING)
+               ========================================== */
+            const quoteTriggers = document.querySelectorAll('.traveler-quote-trigger');
+            quoteTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const styleSelectVal = trigger.getAttribute('data-style-select');
+                    const targetInquirySection = document.getElementById('traveler-inquiry');
+                    
+                    // Smooth scroll to Traveler Inquiry Form
+                    window.scrollTo({
+                        top: targetInquirySection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Pre-select Travel Style dropdown
+                    const styleDropdown = document.getElementById('travelStyle');
+                    if (styleDropdown) {
+                        styleDropdown.value = styleSelectVal;
+                        // trigger custom validation class cleanup
+                        const group = styleDropdown.closest('.form-group');
+                        group.classList.remove('has-error');
+                    }
+                });
+            });
+
+            /* ==========================================
+               I. DYNAMIC PROGRAM REQUEST SCROLL LINKING
+               ========================================== */
+            
+            // B2B Wholesale Request Handler
+            const reqB2BBtns = document.querySelectorAll('.req-b2b-prog-btn');
+            reqB2BBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const programName = btn.getAttribute('data-program-name');
+                    
+                    // Scroll to B2B Form section
+                    const targetFormSection = document.getElementById('partnership-form');
+                    window.scrollTo({
+                        top: targetFormSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Match B2B checkbox
+                    const checkboxes = document.querySelectorAll('#partnerRequestForm input[name="interestedProgs"]');
+                    checkboxes.forEach(chk => {
+                        const labelItem = chk.closest('.checkbox-item');
+                        if (programName.includes("Imperial") && chk.value === "Imperial Cities Tour") {
+                            chk.checked = true;
+                            flashElement(labelItem);
+                        } else if (programName.includes("Sahara") && chk.value === "Sahara Adventure") {
+                            chk.checked = true;
+                            flashElement(labelItem);
+                        } else if (programName.includes("Complete") && chk.value === "Grand Morocco Tour") {
+                            chk.checked = true;
+                            flashElement(labelItem);
+                        } else if (programName.includes("Coastal") && chk.value === "Coastal Tour") {
+                            chk.checked = true;
+                            flashElement(labelItem);
+                        } else {
+                            chk.checked = false;
+                        }
+                    });
+                });
+            });
+
+            // B2C Retail Inquiry Handler
+            const reqB2CBtns = document.querySelectorAll('.req-b2c-prog-btn');
+            reqB2CBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const destKey = btn.getAttribute('data-program-name');
+                    
+                    // Scroll to B2C Traveler Form section
+                    const targetFormSection = document.getElementById('traveler-inquiry');
+                    window.scrollTo({
+                        top: targetFormSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Match B2C Checkboxes
+                    const checkboxes = document.querySelectorAll('#travelerInquiryForm input[name="travelerDestinations"]');
+                    checkboxes.forEach(chk => {
+                        const labelItem = chk.closest('.checkbox-item');
+                        if (chk.value === destKey) {
+                            chk.checked = true;
+                            flashElement(labelItem);
+                        } else {
+                            chk.checked = false;
+                        }
+                    });
+                });
+            });
+
+            function flashElement(el) {
+                if (!el) return;
+                el.classList.remove('highlight-flash');
+                void el.offsetWidth;
+                el.classList.add('highlight-flash');
+            }
+
+            /* ==========================================
+               J. VALIDATION UTILS & DUAL FORM ACTIONS
+               ========================================== */
+            const successOverlay = document.getElementById('successModalOverlay');
+            const closeBtn = document.getElementById('modalClose');
+            const okBtn = document.getElementById('modalOkBtn');
+
+            // Success Modal configuration triggers
+            function triggerSuccessModal(mode) {
+                const modalIconBox = document.getElementById('modalIconBox');
+                const modalIcon = document.getElementById('modalIcon');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalBody = document.getElementById('modalBody');
+
+                if (mode === 'b2b') {
+                    modalIconBox.classList.add('b2b-theme');
+                    modalIcon.className = "fa-solid fa-handshake";
+                    modalTitle.textContent = "Thank You, Partner!";
+                    modalTitle.style.color = "var(--primary)";
+                    modalBody.textContent = "Your B2B agency partnership request has been submitted successfully. Our partnerships director will review your credentials and email you a confidential wholesaler catalog and net price sheet within 48 hours.";
+                    okBtn.className = "btn btn-primary";
+                    okBtn.onclick = () => {
+                        successOverlay.classList.remove('active');
+                        scrollAndGo('programs');
+                    };
+                } else {
+                    modalIconBox.classList.remove('b2b-theme');
+                    modalIcon.className = "fa-solid fa-compass";
+                    modalTitle.textContent = "Itinerary Request Sent!";
+                    modalTitle.style.color = "var(--accent)";
+                    modalBody.textContent = "Your Moroccan travel inquiry was received successfully! Our local destination planners are already mapping out a beautiful day-by-day draft according to your selected styles. Look out for a custom quotation in your email inbox within 24 hours.";
+                    okBtn.className = "btn btn-accent";
+                    okBtn.onclick = () => {
+                        successOverlay.classList.remove('active');
+                        scrollAndGo('destinations');
+                    };
+                }
+
+                successOverlay.classList.add('active');
+            }
+
+            function scrollAndGo(secId) {
+                const targetSec = document.getElementById(secId);
+                window.scrollTo({
+                    top: targetSec.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+
+            closeBtn.addEventListener('click', () => successOverlay.classList.remove('active'));
+            successOverlay.addEventListener('click', (e) => {
+                if (e.target === successOverlay) successOverlay.classList.remove('active');
+            });
+
+            // 1. B2B PARTNERSHIP FORM CONTROLLER
+            const b2bForm = document.getElementById('partnerRequestForm');
+            const b2bFields = {
+                agencyName: document.getElementById('agencyName'),
+                contactName: document.getElementById('contactName'),
+                agencyEmail: document.getElementById('agencyEmail'),
+                agencyPhone: document.getElementById('agencyPhone'),
+                agencyCountry: document.getElementById('agencyCountry'),
+                agencyWebsite: document.getElementById('agencyWebsite'),
+                touristVolume: document.getElementById('touristVolume')
+            };
+
+            function validateEmail(email) {
+                const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                return re.test(String(email).toLowerCase());
+            }
+
+            function validateUrl(url) {
+                if (!url.trim()) return true;
+                try {
+                    new URL(url);
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+
+            function validateB2BField(fieldId) {
+                const element = b2bFields[fieldId];
+                const group = element.closest('.form-group');
+                let isValid = true;
+
+                if (element.hasAttribute('required') && !element.value.trim()) {
+                    isValid = false;
+                } else if (fieldId === 'agencyEmail' && !validateEmail(element.value)) {
+                    isValid = false;
+                } else if (fieldId === 'agencyWebsite' && !validateUrl(element.value)) {
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    group.classList.remove('has-error');
+                } else {
+                    group.classList.add('has-error');
+                }
+
+                return isValid;
+            }
+
+            Object.keys(b2bFields).forEach(key => {
+                b2bFields[key].addEventListener('blur', () => validateB2BField(key));
+                if (b2bFields[key].tagName === 'SELECT') {
+                    b2bFields[key].addEventListener('change', () => validateB2BField(key));
+                }
+            });
+
+            b2bForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isFormValid = true;
+
+                Object.keys(b2bFields).forEach(key => {
+                    if (!validateB2BField(key)) isFormValid = false;
+                });
+
+                if (isFormValid) {
+                    triggerSuccessModal('b2b');
+                    b2bForm.reset();
+                } else {
+                    const firstError = document.querySelector('#partnership-form .form-group.has-error');
+                    if (firstError) {
+                        window.scrollTo({
+                            top: firstError.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+
+
+            // 2. B2C TRAVELER INQUIRY FORM CONTROLLER (NEW)
+            const b2cForm = document.getElementById('travelerInquiryForm');
+            const b2cFields = {
+                travelerName: document.getElementById('travelerName'),
+                travelerEmail: document.getElementById('travelerEmail'),
+                travelerPhone: document.getElementById('travelerPhone'),
+                travelerNationality: document.getElementById('travelerNationality'),
+                travelerArrival: document.getElementById('travelerArrival'),
+                travelerDeparture: document.getElementById('travelerDeparture'),
+                travelerCount: document.getElementById('travelerCount'),
+                travelStyle: document.getElementById('travelStyle'),
+                travelerReferral: document.getElementById('travelerReferral')
+            };
+
+            function validateB2CField(fieldId) {
+                const element = b2cFields[fieldId];
+                const group = element.closest('.form-group');
+                let isValid = true;
+
+                // Basic Required validation
+                if (element.hasAttribute('required') && !element.value.trim()) {
+                    isValid = false;
+                } else if (fieldId === 'travelerEmail' && !validateEmail(element.value)) {
+                    isValid = false;
+                } else if (fieldId === 'travelerCount' && parseInt(element.value) < 1) {
+                    isValid = false;
+                }
+
+                // Date Validations
+                if (fieldId === 'travelerArrival') {
+                    const arrivalDate = new Date(element.value);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0); // clear times for calendar comparisons
+                    if (element.value && arrivalDate < today) {
+                        isValid = false;
+                        document.getElementById('arrivalError').textContent = "Arrival date cannot be in the past";
+                    } else {
+                        document.getElementById('arrivalError').textContent = "Please select a valid future date";
+                    }
+                }
+
+                if (fieldId === 'travelerDeparture') {
+                    const arrivalEl = b2cFields['travelerArrival'];
+                    const arrivalDate = new Date(arrivalEl.value);
+                    const departureDate = new Date(element.value);
+                    if (arrivalEl.value && element.value && departureDate <= arrivalDate) {
+                        isValid = false;
+                    }
+                }
+
+                if (isValid) {
+                    group.classList.remove('has-error');
+                } else {
+                    group.classList.add('has-error');
+                }
+
+                return isValid;
+            }
+
+            // Realtime inputs for B2C fields
+            Object.keys(b2cFields).forEach(key => {
+                b2cFields[key].addEventListener('blur', () => validateB2CField(key));
+                b2cFields[key].addEventListener('input', () => {
+                    // check dates dynamically on change
+                    if (key === 'travelerArrival' || key === 'travelerDeparture') {
+                        validateB2CField('travelerArrival');
+                        validateB2CField('travelerDeparture');
+                    }
+                });
+                if (b2cFields[key].tagName === 'SELECT') {
+                    b2cFields[key].addEventListener('change', () => validateB2CField(key));
+                }
+            });
+
+            b2cForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isFormValid = true;
+
+                Object.keys(b2cFields).forEach(key => {
+                    if (!validateB2CField(key)) isFormValid = false;
+                });
+
+                if (isFormValid) {
+                    triggerSuccessModal('b2c');
+                    b2cForm.reset();
+                } else {
+                    const firstError = document.querySelector('#traveler-inquiry .form-group.has-error');
+                    if (firstError) {
+                        window.scrollTo({
+                            top: firstError.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
